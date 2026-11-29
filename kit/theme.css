@@ -53,16 +53,13 @@
   --ease: cubic-bezier(.3,.9,.3,1);
 }
 :where([data-ck-size="small"]){
-  --text-scale: 0.92;
+  --text-scale: 0.86;
 }
 :where([data-ck-size="medium"]){
   --text-scale: 1;
 }
 :where([data-ck-size="large"]){
-  --text-scale: 1.1;
-}
-:where([data-ck-size="xl"]){
-  --text-scale: 1.22;
+  --text-scale: 1.15;
 }
 
 /* ---------- Glass ---------- */

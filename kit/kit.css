@@ -438,7 +438,27 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 @media (prefers-reduced-motion:reduce){.ck *,.ck *::before,.ck *::after{transition-duration:.01s!important;animation-duration:.01s!important}}
 button.ck-bell-i{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:var(--tap)}
 button.ck-bell-i:hover{background:var(--surface-hover)}
-/* tiles: on a phone two sit side by side, so the number steps down a size to keep money like £47,236.13 on one line */
-@media (max-width:480px){.ck-tile-v{font-size:var(--fs-h2);line-height:var(--lh-h2)}}
 /* touch screens: small chips, segments and buttons still get a full 44px tap height (style rule 4) */
 @media (pointer:coarse){.ck-chip,.ck-seg-b,.ck-btn--small{min-height:var(--tap)}}
+
+/* ---------- text always fits (r_text_sizes, Matt 29 Nov 2026) ----------
+   At any text size and width: nothing squashes to a word per line, nothing spills out of its box, amounts never break.
+   - long words wrap only when they can't fit a line at all; everywhere else words stay whole
+   - a row's right-hand part (amounts, buttons, tags) drops onto its own line when it would squeeze the title
+   - a ring card puts its text under the ring when there isn't room beside it
+   - big numbers in tiles shrink to fit their tile instead of wrapping */
+body.ck{overflow-wrap:break-word}
+.ck-row{flex-wrap:wrap;row-gap:var(--space-1)}
+.ck-row-main{flex:1 1 9rem}
+.ck-row-end{max-width:100%;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.ck-ringcard{flex-wrap:wrap;justify-content:center;row-gap:var(--space-3)}
+.ck-ringcard>div:last-child{flex:1 1 9rem}
+.ck-ring-c b,.ck-tile-v{white-space:nowrap}
+.ck-tile{container-type:inline-size;min-width:0}
+.ck-tile-v{overflow-wrap:normal;font-size:min(var(--fs-h1),15cqi)}
+.ck-card-head .ck-h3,.ck-row-t,.ck-row-m{overflow-wrap:break-word}
+.ck-ringcard>div:last-child{grid-template-columns:minmax(0,1fr)}
+.ck-ringcard .ck-h3{overflow-wrap:anywhere}
+/* ring cards in a grid: one per row when two side by side would squeeze them (wider at larger text sizes) */
+.ck-grid:has(>.ck-card>.ck-ringcard){grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(17rem * var(--text-scale))),1fr))}
+.ck-grid>*,.ck-tiles>*,.ck-stack>*{min-width:0}

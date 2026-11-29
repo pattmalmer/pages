@@ -46,6 +46,14 @@
    "deps": []
   },
   {
+   "id": "work-separate",
+   "topic": "Hard limits",
+   "src": 4,
+   "title": "Work is separate",
+   "text": "Everything for Telegraph House now lives in its own private work setup with its own chats and rules. Personal chats never touch it, and work chats never touch Compass. Work to-dos are in Todoist's Work project.",
+   "deps": []
+  },
+  {
    "id": "work-data",
    "topic": "Hard limits",
    "src": 4,
@@ -75,8 +83,8 @@
    "id": "five-chats",
    "topic": "Who's who",
    "src": 2,
-   "title": "Five chats, one per project",
-   "text": "📌 Hub, 🏠 Home, 💼 Work, 🎮 Games and 🎨 Design. Each project in Compass has exactly one chat with the same name: one emoji, a space, a short plain name.",
+   "title": "Four chats, one per project",
+   "text": "📌 Hub, 🏠 Home, 🎮 Games and 🎨 Design. Each project in Compass has exactly one chat with the same name: one emoji, a space, a short plain name.",
    "deps": []
   },
   {
@@ -131,7 +139,7 @@
    "id": "project-chats",
    "topic": "Who's who",
    "src": 6,
-   "title": "Home, Work and Games",
+   "title": "Home and Games",
    "text": "Each owns its project's lists, to-dos, notes and pages. They ask Design for anything visual the kit can't do, and Hub for anything about the setup.",
    "deps": [
     "design-role",
@@ -293,7 +301,7 @@
    "topic": "Projects and lists",
    "src": 7,
    "title": "Projects and lists",
-   "text": "Projects are Hub, Home, Work, Games and Design. Lists sit inside a project, each with its to-dos, notes and pages. A new list needs no new chat.",
+   "text": "Projects are Hub, Home, Games and Design. Lists sit inside a project, each with its to-dos, notes and pages. A new list needs no new chat.",
    "deps": [
     "compass"
    ]
@@ -347,16 +355,6 @@
    "text": "Every page except games is built from the Compass Kit Library and the Theme Library's colours, with no hand-picked colours, shadows, corners or fonts unless Matt asks. Nothing from the old kit or old themes carries over.",
    "deps": [
     "design-role"
-   ]
-  },
-  {
-   "id": "work-old-kit",
-   "topic": "Look and build",
-   "src": 8,
-   "title": "Work's exception",
-   "text": "The Telegraph House app and the work bundle keep the old kit and work theme until Matt says to rebuild them.",
-   "deps": [
-    "kit-only"
    ]
   },
   {
@@ -527,6 +525,12 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-11-29",
+   "title": "Work moved out",
+   "text": "Telegraph House work has its own separate setup now.",
+   "rule": "work-separate"
+  },
   {
    "date": "2026-11-29",
    "title": "Clearing the board",

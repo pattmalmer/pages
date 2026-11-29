@@ -502,7 +502,14 @@
     function paintBell() { if (!bellBtn) return; var b = bellBtn.querySelector(".ck-badge"); if (b) b.remove(); if (bellItems.length > seen) bellBtn.append(CK.badge(bellItems.length - seen)); }
     if (bellBtn) bellBtn.addEventListener("click", function () { seen = bellItems.length; paintBell(); CK.popover({ anchor: bellBtn, align: "end", title: o.bell.title || "Alerts", content: bellItems.length ? bellItems.map(function (n) { var t = n.text || n.detail; return n.onOpen ? h("button", { class: "ck-bell-i is-tap", type: "button", onclick: function () { var p = document.querySelector(".ck-pop"); if (p && p.close) p.close(); n.onOpen(); } }, h("b", {}, n.icon ? n.icon + " " : "", n.title), t ? h("span", { text: t }) : null) : h("div", { class: "ck-bell-i" }, h("b", {}, n.icon ? n.icon + " " : "", n.title), t ? h("span", { text: t }) : null); }) : h("p", { class: "ck-pop-empty", text: o.bell.empty || "Nothing needs you right now." }) }); });
     paintBell();
-    var onScroll = function () { if (locks) return; bar.classList.toggle("is-stuck", window.scrollY > 6); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    /* the band fades between clear and frosted while you scroll by hand; when the page jumps (a screen swap, a tab change)
+       it switches at once, so it never flashes half-way */
+    var lastY = window.scrollY;
+    var onScroll = function () { if (locks) return; var y = window.scrollY, st = y > 6, jump = Math.abs(y - lastY) > 120; lastY = y;
+      if (st === bar.classList.contains("is-stuck")) return;
+      if (jump) { bar.style.transition = "none"; bar.classList.toggle("is-stuck", st); void bar.offsetWidth; requestAnimationFrame(function () { bar.style.transition = ""; }); }
+      else bar.classList.toggle("is-stuck", st); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     bar.setTitle = function (t) { title.textContent = t; }; bar.setBell = function (items) { bellItems = items || []; seen = Math.min(seen, bellItems.length); paintBell(); };
     return bar;
   };

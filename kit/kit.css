@@ -266,7 +266,7 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 .ck-scrim.is-in .ck-sheet{transform:none}
 .ck-sheet-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-4) var(--space-2)}
 .ck-sheet-head .ck-h2{flex:1;min-width:0}
-.ck-sheet-body{overflow:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-4) var(--space-4);display:grid;gap:var(--space-3);align-content:start}
+.ck-sheet-body{overflow:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-4) var(--space-4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start}
 .ck-sheet-foot{padding:var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));border-top:var(--stroke) solid var(--sep)}
 .ck-dialog{max-width:420px;border-radius:var(--radius-lg);border-bottom:var(--stroke) solid var(--line);margin:auto var(--gutter);width:calc(100% - var(--gutter) * 2);transform:scale(.96)}
 .ck-scrim.is-dialog{align-items:center;padding:0}
@@ -297,7 +297,7 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 
 /* ---------- toast ---------- */
 .ck-toasts{position:fixed;left:0;right:0;bottom:calc(var(--toast-lift,var(--space-4)) + env(safe-area-inset-bottom,0px));z-index:100;display:grid;justify-items:center;gap:var(--space-2);padding:0 var(--gutter);pointer-events:none}
-.ck-toast{pointer-events:auto;display:flex;align-items:center;gap:var(--space-3);max-width:480px;width:max-content;min-height:48px;padding:var(--space-1) var(--space-1) var(--space-1) var(--space-5);border-radius:var(--radius-pill);background:var(--surface-pop);border:var(--stroke) solid var(--line);-webkit-backdrop-filter:var(--material-pop);backdrop-filter:var(--material-pop);box-shadow:var(--shadow-pop);color:var(--ink);font-weight:var(--fw-strong);font-size:var(--fs-small);opacity:0;transform:translateY(12px);transition:opacity var(--dur),transform var(--dur) var(--ease)}
+.ck-toast{pointer-events:auto;display:flex;align-items:center;gap:var(--space-3);max-width:min(480px,100%);width:max-content;min-height:48px;padding:var(--space-1) var(--space-1) var(--space-1) var(--space-5);border-radius:var(--radius-pill);background:var(--surface-pop);border:var(--stroke) solid var(--line);-webkit-backdrop-filter:var(--material-pop);backdrop-filter:var(--material-pop);box-shadow:var(--shadow-pop);color:var(--ink);font-weight:var(--fw-strong);font-size:var(--fs-small);opacity:0;transform:translateY(12px);transition:opacity var(--dur),transform var(--dur) var(--ease)}
 .ck-toast:not(:has(.ck-btn)){padding-right:var(--space-5)}
 .ck-toast.is-in{opacity:1;transform:none}
 .ck-toast>span{flex:1;padding:var(--space-2) 0}
@@ -436,3 +436,9 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 @keyframes ck-glint{0%,8%{background-position:100% 0,0 0}50%,100%{background-position:0% 0,0 0}}
 
 @media (prefers-reduced-motion:reduce){.ck *,.ck *::before,.ck *::after{transition-duration:.01s!important;animation-duration:.01s!important}}
+button.ck-bell-i{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:var(--tap)}
+button.ck-bell-i:hover{background:var(--surface-hover)}
+/* tiles: on a phone two sit side by side, so the number steps down a size to keep money like £47,236.13 on one line */
+@media (max-width:480px){.ck-tile-v{font-size:var(--fs-h2);line-height:var(--lh-h2)}}
+/* touch screens: small chips, segments and buttons still get a full 44px tap height (style rule 4) */
+@media (pointer:coarse){.ck-chip,.ck-seg-b,.ck-btn--small{min-height:var(--tap)}}

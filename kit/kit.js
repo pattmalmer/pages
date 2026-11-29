@@ -475,10 +475,10 @@
   /* ---------- app bar with menu drawer and bell (every artifact except Compass) ----------
      One pinned band: the header plus any tab bars (o.bars, or el.setBars([nodes]) when the tab changes). It turns frosted or
      solid as soon as anything scrolls under it, and sets --pinned-h so sections and sticky bars line up below it.
-     o: title, bars:[nodes], menu:[{label, icon, id, sub, onSelect}] (sub: indented under the item above), current, bell:{title, items:[{title,text}], empty}, actions:[nodes]. el.setTitle(t), el.setBell(items) */
+     o: title, bars:[nodes], menu:[{label, icon, id, sub, onSelect}] (menu:false: no menu button, e.g. Compass, which has its dock) (sub: indented under the item above), current, bell:{title, items:[{title, text, icon, onOpen}], empty}, actions:[nodes]. el.setTitle(t), el.setBell(items) */
   CK.appBar = function (o) {
     var title = h("h1", { class: "ck-appbar-t", text: o.title }), bellItems = (o.bell && o.bell.items) || [];
-    var menuBtn = CK.iconButton({ icon: "menu", label: "Menu" }), bellBtn = o.bell ? CK.iconButton({ icon: "bell", label: (o.bell.title || "Alerts") }) : null;
+    var menuBtn = o.menu === false ? null : CK.iconButton({ icon: "menu", label: "Menu" }), bellBtn = o.bell ? CK.iconButton({ icon: "bell", label: (o.bell.title || "Alerts") }) : null;
     var bars = h("div", { class: "ck-appbar-bars" }), bar = h("header", { class: "ck-appbar" }, h("div", { class: "ck-appbar-in" }, menuBtn, title, o.actions || null, bellBtn), bars);
     /* tabs and sub-tabs live inside the same pinned band as the header, so nothing shows through between them */
     bar.setBars = function (list) { var h0 = bar.offsetHeight, y0 = window.scrollY; bars.replaceChildren.apply(bars, (list || []).filter(Boolean)); bars.hidden = !bars.children.length;
@@ -487,9 +487,9 @@
     bar.setBars(o.bars);
     if (window.ResizeObserver) new ResizeObserver(function () { document.documentElement.style.setProperty("--pinned-h", bar.offsetHeight + "px"); }).observe(bar);
     var drawer = null;
-    menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-haspopup", "true"); if (bellBtn) bellBtn.setAttribute("aria-haspopup", "true");
+    if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-haspopup", "true"); } if (bellBtn) bellBtn.setAttribute("aria-haspopup", "true");
     var seen = 0;
-    menuBtn.addEventListener("click", function () { if (drawer) return closeDrawer();
+    if (menuBtn) menuBtn.addEventListener("click", function () { if (drawer) return closeDrawer();
       var nav = h("nav", { "aria-label": "Menu" }, (o.menu || []).map(function (m) { return h("button", { class: "ck-menu-i" + (m.sub ? " is-sub" : ""), type: "button", "aria-current": m.id && m.id === o.current ? "page" : null, onclick: function () { if (m.id) o.current = m.id; closeDrawer(); if (m.onSelect) m.onSelect(); } }, glyph(m.icon), h("span", { text: m.label })); }));
       drawer = h("aside", { class: "ck-drawer", "aria-label": "Menu" }, h("div", { class: "ck-drawer-h" }, h("b", { text: o.title }), CK.iconButton({ icon: "close", label: "Close menu", kind: "quiet", onClick: closeDrawer })), nav);
       document.body.append(drawer); lock(); menuBtn.setAttribute("aria-expanded", "true");
@@ -498,7 +498,7 @@
     });
     function closeDrawer() { if (!drawer) return; var d = drawer; drawer = null; pops = pops.filter(function (x) { return x !== d.__e; }); stack = stack.filter(function (x) { return x !== d.__e; }); d.classList.remove("is-in"); setTimeout(function () { d.remove(); }, 260); unlock(); menuBtn.setAttribute("aria-expanded", "false"); }
     function paintBell() { if (!bellBtn) return; var b = bellBtn.querySelector(".ck-badge"); if (b) b.remove(); if (bellItems.length > seen) bellBtn.append(CK.badge(bellItems.length - seen)); }
-    if (bellBtn) bellBtn.addEventListener("click", function () { seen = bellItems.length; paintBell(); CK.popover({ anchor: bellBtn, align: "end", title: o.bell.title || "Alerts", content: bellItems.length ? bellItems.map(function (n) { return h("div", { class: "ck-bell-i" }, h("b", { text: n.title }), n.text ? h("span", { text: n.text }) : null); }) : h("p", { class: "ck-pop-empty", text: o.bell.empty || "Nothing needs you right now." }) }); });
+    if (bellBtn) bellBtn.addEventListener("click", function () { seen = bellItems.length; paintBell(); CK.popover({ anchor: bellBtn, align: "end", title: o.bell.title || "Alerts", content: bellItems.length ? bellItems.map(function (n) { var t = n.text || n.detail; return n.onOpen ? h("button", { class: "ck-bell-i is-tap", type: "button", onclick: function () { var p = document.querySelector(".ck-pop"); if (p && p.close) p.close(); n.onOpen(); } }, h("b", {}, n.icon ? n.icon + " " : "", n.title), t ? h("span", { text: t }) : null) : h("div", { class: "ck-bell-i" }, h("b", {}, n.icon ? n.icon + " " : "", n.title), t ? h("span", { text: t }) : null); }) : h("p", { class: "ck-pop-empty", text: o.bell.empty || "Nothing needs you right now." }) }); });
     paintBell();
     var onScroll = function () { if (locks) return; bar.classList.toggle("is-stuck", window.scrollY > 6); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     bar.setTitle = function (t) { title.textContent = t; }; bar.setBell = function (items) { bellItems = items || []; seen = Math.min(seen, bellItems.length); paintBell(); };
@@ -550,19 +550,19 @@
 
   /* ---------- composer: a text box that docks right above the keyboard so the page never jumps ----------
      Optional pop-up: no grey backing, a tap elsewhere or Escape closes it, the page behind stays still.
-     o: title, placeholder, chips:{options,value} (one picked), anchor (the button that opened it), onSubmit(text, chip). Returns the composer; el.close() */
+     o: title, placeholder, chips:{options,value} (one picked), chips2 (a second row, e.g. which list), anchor (the button that opened it), onSubmit(text, chip, chip2). Returns the composer; el.close() */
   CK.composer = function (o) {
     var old = document.querySelector(".ck-composer"); if (old && old.close) { var same = o.anchor && old.__anchor === o.anchor; old.close(); if (same) return null; }
     var ta = h("textarea", { class: "ck-input", rows: "1", placeholder: o.placeholder || "Type here", "aria-label": o.placeholder || "Type here", enterkeyhint: "send" });
-    var chips = o.chips ? CK.chipRow(Object.assign({ label: "Choose" }, o.chips)) : null;
+    var chips = o.chips ? CK.chipRow(Object.assign({ label: "Choose" }, o.chips)) : null, chips2 = o.chips2 ? CK.chipRow(Object.assign({ label: "Choose" }, o.chips2)) : null;
     var send = CK.iconButton({ icon: "send", label: o.sendLabel || "Add", kind: "primary" }); send.type = "submit";
     var f = h("form", { class: "ck-composer", role: "dialog", "aria-label": o.title || o.placeholder },
-      h("div", { class: "ck-composer-top" }, h("b", { class: "ck-small", text: o.title || "" }), CK.iconButton({ icon: "close", label: "Close", kind: "quiet", small: true, onClick: close })), chips, h("div", { class: "ck-composer-line" }, ta, send));
+      h("div", { class: "ck-composer-top" }, h("b", { class: "ck-small", text: o.title || "" }), CK.iconButton({ icon: "close", label: "Close", kind: "quiet", small: true, onClick: close })), chips, chips2, h("div", { class: "ck-composer-line" }, ta, send));
     function place() { var vv = window.visualViewport; if (!vv) return; var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); f.style.bottom = kb + "px"; if (f.__lift) f.__lift(); }
     function grow() { ta.style.height = "auto"; ta.style.height = Math.min(140, ta.scrollHeight) + "px"; }
     ta.addEventListener("input", grow);
     ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
-    f.addEventListener("submit", function (e) { e.preventDefault(); var v = ta.value.trim(); if (!v) return; if (o.onSubmit) o.onSubmit(v, chips ? chips.value : null); if (o.keepOpen) { ta.value = ""; grow(); ta.focus(); } else close(); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); var v = ta.value.trim(); if (!v) return; if (o.onSubmit) o.onSubmit(v, chips ? chips.value : null, chips2 ? chips2.value : null); if (o.keepOpen) { ta.value = ""; grow(); ta.focus(); } else close(); });
     var entry = { el: f, anchor: o.anchor || null, esc: close, close: close };
     function close() { if (!f.isConnected) return; document.documentElement.style.removeProperty("--toast-lift"); stack = stack.filter(function (x) { return x !== entry; }); pops = pops.filter(function (x) { return x !== entry; }); unlock(); f.classList.remove("is-in"); setTimeout(function () { f.remove(); }, 260); if (window.visualViewport) { visualViewport.removeEventListener("resize", place); visualViewport.removeEventListener("scroll", place); } }
     f.close = close; f.__anchor = o.anchor || null; document.body.append(f); lock();
@@ -578,22 +578,26 @@
   CK.themePicker = function (o) {
     o = o || {}; var T = window.CKTheme; if (!T) return CK.callout({ tone: "warn", title: "Theme Library not loaded", text: "Add theme.css and theme.js before kit.js." });
     var box = h("div", { class: "ck-themepick" });
+    /* o.save === false: apply only (an app that keeps the choice in its own database saves it in o.onChange) */
+    var opt = o.save === false ? { save: false } : undefined, set = function (x) { T.set(x, opt); };
     function paint() {
       var s = T.get(), th = T.manifest.themes.filter(function (t) { return t.id === s.theme; })[0];
       var kids = [];
       if (!o.compact) kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Theme" }), h("div", { class: "ck-themes", role: "radiogroup", "aria-label": "Theme" }, T.manifest.themes.map(function (t) {
         var b = h("button", { class: "ck-theme-o", type: "button", role: "radio", "aria-checked": String(t.id === s.theme), "aria-disabled": t.ready ? null : "true" }, h("b", { text: t.name }), h("small", { text: t.ready ? t.about : "Coming soon" }));
-        if (t.ready) b.addEventListener("click", function () { T.set({ theme: t.id }); }); return b; }))));
+        if (t.ready) b.addEventListener("click", function () { set({ theme: t.id }); }); return b; }))));
       kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Colours" }), h("div", { class: "ck-swatches", role: "radiogroup", "aria-label": "Colours" }, th.presets.map(function (p) {
         var b = h("button", { class: "ck-swatch", type: "button", role: "radio", "aria-checked": String(p.id === s.preset), title: p.about }, h("i", { style: "--sw:linear-gradient(135deg," + p.a + "," + p.b + ")" }), h("b", { text: p.name }));
-        b.addEventListener("click", function () { T.set({ preset: p.id }); }); return b; }))));
-      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Light or dark" }), CK.segmented({ label: "Light or dark", value: s.mode, options: [{ value: "auto", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }], onChange: function (v) { T.set({ mode: v }); } })));
-      if (!o.compact) kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), CK.segmented({ label: "Text size", value: s.size, options: T.manifest.sizes.map(function (z) { return { value: z.id, label: z.id === "xl" ? "XL" : z.name }; }), onChange: function (v) { T.set({ size: v }); } })));
+        b.addEventListener("click", function () { set({ preset: p.id }); }); return b; }))));
+      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Light or dark" }), CK.segmented({ label: "Light or dark", value: s.mode, options: [{ value: "auto", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }], onChange: function (v) { set({ mode: v }); } })));
+      if (!o.compact) kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), CK.segmented({ label: "Text size", value: s.size, options: T.manifest.sizes.map(function (z) { return { value: z.id, label: z.id === "xl" ? "XL" : z.name }; }), onChange: function (v) { set({ size: v }); } })));
       var f = document.activeElement && box.contains(document.activeElement) ? [].indexOf.call(box.querySelectorAll("button"), document.activeElement) : -1;
       box.replaceChildren.apply(box, kids);
       if (f > -1) { var nb = box.querySelectorAll("button")[f]; if (nb) nb.focus({ preventScroll: true }); }
     }
-    paint(); T.onChange(function (s) { paint(); if (o.onChange) o.onChange(s); });
+    /* a picker that has been on the page and then removed (a screen repainted) stops listening */
+    var seen = false, off = T.onChange(function (s) { if (box.isConnected) seen = true; else if (seen) { off(); return; } paint(); if (o.onChange) o.onChange(s); });
+    paint();
     return box;
   };
 

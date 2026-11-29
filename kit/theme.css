@@ -525,3 +525,236 @@
   --engrave: rgb(255 255 255 / .45);
   --gradient: linear-gradient(180deg, color-mix(in srgb, var(--a) 88%, #fff) 0%, var(--a) 45%, color-mix(in srgb, var(--a) 70%, var(--b)) 55%, var(--b) 100%);
 }
+
+/* ---------- Plastic ---------- */
+:where([data-ck-theme="plastic"]){
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-control: 999px;
+  --radius-round: 50%;
+  --material: none;
+  --material-pop: none;
+  --sheen: none;
+  --edge-light: inset 0 -3px 0 rgb(0 0 0 / .08);
+  --glint: linear-gradient(transparent, transparent);
+  --glint-anim: none;
+  --on-gradient-shadow: none;
+  --primary-edge: rgb(0 0 0 / .18);
+  --a: #db2777;
+  --b: #7c3aed;
+  --acc-d: #fbcfe8;
+  --acc-l: #831843;
+  --on-a: #ffffff;
+  --on-b: #ffffff;
+  --on-gradient: #ffffff;
+  --engrave: rgb(0 0 0 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+  --tx: 28 22 44;
+  --ink: rgb(var(--tx));
+  --ink-muted: rgb(var(--tx) / .8);
+  --ink-faint: rgb(var(--tx) / .64);
+  --ink-accent: var(--acc-l);
+  --ink-danger: #8c0a28;
+  --ink-ok: #065f46;
+  --ink-warn: #7a4a00;
+  --ink-star: #8a5a00;
+  --page: color-mix(in srgb, var(--a) 14%, rgb(250 248 255));
+  --page-bg: radial-gradient(60% 45% at 8% 4%, color-mix(in srgb, var(--a) 26%, transparent), transparent 70%), radial-gradient(55% 40% at 96% 40%, color-mix(in srgb, var(--b) 22%, transparent), transparent 70%), linear-gradient(180deg, rgb(252 250 255), rgb(240 236 250));
+  --surface: color-mix(in srgb, var(--a) 7%, rgb(255 255 255));
+  --surface-soft: color-mix(in srgb, var(--b) 10%, rgb(255 255 255));
+  --surface-field: rgb(255 255 255);
+  --surface-hover: color-mix(in srgb, var(--a) 8%, transparent);
+  --surface-strong: rgb(255 255 255);
+  --surface-pop: rgb(255 255 255);
+  --surface-sheet: color-mix(in srgb, var(--a) 5%, rgb(255 255 255));
+  --surface-bar: color-mix(in srgb, var(--a) 8%, rgb(252 251 255));
+  --surface-dock: rgb(255 255 255);
+  --line: rgb(28 22 44 / .14);
+  --line-strong: rgb(28 22 44 / .26);
+  --sep: rgb(28 22 44 / .1);
+  --track: rgb(28 22 44 / .14);
+  --shine: rgb(255 255 255 / .9);
+  --tint-a: color-mix(in srgb, var(--a) 20%, rgb(255 255 255));
+  --tint-b: color-mix(in srgb, var(--b) 20%, rgb(255 255 255));
+  --tint-danger: rgb(225 29 72 / .1);
+  --tint-ok: rgb(5 150 105 / .1);
+  --tint-warn: rgb(217 119 6 / .12);
+  --tint-info: color-mix(in srgb, var(--b) 12%, transparent);
+  --edge-danger: rgb(190 18 60 / .55);
+  --edge-ok: rgb(4 120 87 / .5);
+  --edge-warn: rgb(180 83 9 / .5);
+  --edge-info: color-mix(in srgb, var(--acc-l) 55%, transparent);
+  --scrim: rgb(40 30 70 / .4);
+  --shadow: 0 4px 0 color-mix(in srgb, var(--a) 22%, rgb(28 22 44 / .18));
+  --shadow-pop: 0 6px 0 color-mix(in srgb, var(--a) 22%, rgb(28 22 44 / .2)), 0 18px 40px rgb(28 22 44 / .22);
+  --glow: 0 4px 0 color-mix(in srgb, var(--a) 60%, #000);
+  --focus: color-mix(in srgb, var(--a) 70%, #000);
+  --knob: #ffffff;
+  --knob-shadow: 0 2px 0 rgb(28 22 44 / .25);
+  --skeleton: rgb(28 22 44 / .07);
+  --skeleton-hi: rgb(255 255 255 / .85);
+  --scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :where([data-ck-theme="plastic"]:not([data-ck-scheme="light"]):not([data-theme="light"])){
+    --tx: 250 250 255;
+    --ink: rgb(var(--tx));
+    --ink-muted: rgb(var(--tx) / .84);
+    --ink-faint: rgb(var(--tx) / .62);
+    --ink-accent: var(--acc-d);
+    --ink-danger: #ffccd5;
+    --ink-ok: #a7f3d0;
+    --ink-warn: #fde68a;
+    --ink-star: #ffd166;
+    --page: rgb(24 22 36);
+    --page-bg: radial-gradient(60% 45% at 8% 4%, color-mix(in srgb, var(--a) 34%, transparent), transparent 70%), radial-gradient(55% 40% at 96% 40%, color-mix(in srgb, var(--b) 28%, transparent), transparent 70%), linear-gradient(180deg, rgb(32 29 48), rgb(22 20 34));
+    --surface: color-mix(in srgb, var(--a) 16%, rgb(40 37 56));
+    --surface-soft: color-mix(in srgb, var(--b) 12%, rgb(48 45 66));
+    --surface-field: rgb(28 26 40);
+    --surface-hover: rgb(255 255 255 / .06);
+    --surface-strong: color-mix(in srgb, var(--a) 16%, rgb(58 54 78));
+    --surface-pop: color-mix(in srgb, var(--a) 12%, rgb(46 43 64));
+    --surface-sheet: color-mix(in srgb, var(--a) 10%, rgb(38 35 54));
+    --surface-bar: color-mix(in srgb, var(--a) 12%, rgb(34 31 50));
+    --surface-dock: color-mix(in srgb, var(--a) 14%, rgb(42 39 60));
+    --line: rgb(0 0 0 / .32);
+    --line-strong: rgb(255 255 255 / .3);
+    --sep: rgb(0 0 0 / .28);
+    --track: rgb(0 0 0 / .34);
+    --shine: rgb(255 255 255 / .1);
+    --tint-a: color-mix(in srgb, var(--a) 26%, rgb(40 37 56));
+    --tint-b: color-mix(in srgb, var(--b) 32%, rgb(40 37 56));
+    --tint-danger: rgb(255 90 110 / .18);
+    --tint-ok: rgb(52 211 153 / .16);
+    --tint-warn: rgb(251 191 36 / .16);
+    --tint-info: color-mix(in srgb, var(--b) 24%, transparent);
+    --edge-danger: rgb(255 120 140 / .6);
+    --edge-ok: rgb(110 231 183 / .55);
+    --edge-warn: rgb(252 211 77 / .55);
+    --edge-info: color-mix(in srgb, var(--acc-d) 60%, transparent);
+    --scrim: rgb(10 8 20 / .6);
+    --shadow: 0 4px 0 rgb(0 0 0 / .35);
+    --shadow-pop: 0 6px 0 rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .4);
+    --glow: 0 4px 0 color-mix(in srgb, var(--a) 55%, #000);
+    --focus: color-mix(in srgb, var(--acc-d) 85%, #fff);
+    --knob: #ffffff;
+    --knob-shadow: 0 2px 0 rgb(0 0 0 / .3);
+    --skeleton: rgb(255 255 255 / .07);
+    --skeleton-hi: rgb(255 255 255 / .15);
+    --scheme: dark;
+  }
+  }
+:where([data-ck-theme="plastic"][data-ck-scheme="dark"], [data-ck-theme="plastic"][data-theme="dark"]:not([data-ck-scheme])){
+  --tx: 250 250 255;
+  --ink: rgb(var(--tx));
+  --ink-muted: rgb(var(--tx) / .84);
+  --ink-faint: rgb(var(--tx) / .62);
+  --ink-accent: var(--acc-d);
+  --ink-danger: #ffccd5;
+  --ink-ok: #a7f3d0;
+  --ink-warn: #fde68a;
+  --ink-star: #ffd166;
+  --page: rgb(24 22 36);
+  --page-bg: radial-gradient(60% 45% at 8% 4%, color-mix(in srgb, var(--a) 34%, transparent), transparent 70%), radial-gradient(55% 40% at 96% 40%, color-mix(in srgb, var(--b) 28%, transparent), transparent 70%), linear-gradient(180deg, rgb(32 29 48), rgb(22 20 34));
+  --surface: color-mix(in srgb, var(--a) 16%, rgb(40 37 56));
+  --surface-soft: color-mix(in srgb, var(--b) 12%, rgb(48 45 66));
+  --surface-field: rgb(28 26 40);
+  --surface-hover: rgb(255 255 255 / .06);
+  --surface-strong: color-mix(in srgb, var(--a) 16%, rgb(58 54 78));
+  --surface-pop: color-mix(in srgb, var(--a) 12%, rgb(46 43 64));
+  --surface-sheet: color-mix(in srgb, var(--a) 10%, rgb(38 35 54));
+  --surface-bar: color-mix(in srgb, var(--a) 12%, rgb(34 31 50));
+  --surface-dock: color-mix(in srgb, var(--a) 14%, rgb(42 39 60));
+  --line: rgb(0 0 0 / .32);
+  --line-strong: rgb(255 255 255 / .3);
+  --sep: rgb(0 0 0 / .28);
+  --track: rgb(0 0 0 / .34);
+  --shine: rgb(255 255 255 / .1);
+  --tint-a: color-mix(in srgb, var(--a) 26%, rgb(40 37 56));
+  --tint-b: color-mix(in srgb, var(--b) 32%, rgb(40 37 56));
+  --tint-danger: rgb(255 90 110 / .18);
+  --tint-ok: rgb(52 211 153 / .16);
+  --tint-warn: rgb(251 191 36 / .16);
+  --tint-info: color-mix(in srgb, var(--b) 24%, transparent);
+  --edge-danger: rgb(255 120 140 / .6);
+  --edge-ok: rgb(110 231 183 / .55);
+  --edge-warn: rgb(252 211 77 / .55);
+  --edge-info: color-mix(in srgb, var(--acc-d) 60%, transparent);
+  --scrim: rgb(10 8 20 / .6);
+  --shadow: 0 4px 0 rgb(0 0 0 / .35);
+  --shadow-pop: 0 6px 0 rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .4);
+  --glow: 0 4px 0 color-mix(in srgb, var(--a) 55%, #000);
+  --focus: color-mix(in srgb, var(--acc-d) 85%, #fff);
+  --knob: #ffffff;
+  --knob-shadow: 0 2px 0 rgb(0 0 0 / .3);
+  --skeleton: rgb(255 255 255 / .07);
+  --skeleton-hi: rgb(255 255 255 / .15);
+  --scheme: dark;
+}
+:where([data-ck-theme="plastic"][data-ck-preset="bubblegum"]){
+  --a: #db2777;
+  --b: #7c3aed;
+  --acc-d: #fbcfe8;
+  --acc-l: #831843;
+  --on-a: #ffffff;
+  --on-b: #ffffff;
+  --on-gradient: #ffffff;
+  --engrave: rgb(0 0 0 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}
+:where([data-ck-theme="plastic"][data-ck-preset="ocean"]){
+  --a: #2563eb;
+  --b: #0f766e;
+  --acc-d: #bfdbfe;
+  --acc-l: #1e3a8a;
+  --on-a: #ffffff;
+  --on-b: #ffffff;
+  --on-gradient: #ffffff;
+  --engrave: rgb(0 0 0 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}
+:where([data-ck-theme="plastic"][data-ck-preset="tangerine"]){
+  --a: #c2410c;
+  --b: #b91c1c;
+  --acc-d: #fed7aa;
+  --acc-l: #7c2d12;
+  --on-a: #ffffff;
+  --on-b: #ffffff;
+  --on-gradient: #ffffff;
+  --engrave: rgb(0 0 0 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}
+:where([data-ck-theme="plastic"][data-ck-preset="grape"]){
+  --a: #7e22ce;
+  --b: #a21caf;
+  --acc-d: #e9d5ff;
+  --acc-l: #581c87;
+  --on-a: #ffffff;
+  --on-b: #ffffff;
+  --on-gradient: #ffffff;
+  --engrave: rgb(0 0 0 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}
+:where([data-ck-theme="plastic"][data-ck-preset="lime"]){
+  --a: #a3e635;
+  --b: #2dd4bf;
+  --acc-d: #d9f99d;
+  --acc-l: #365314;
+  --on-a: #0b1020;
+  --on-b: #0b1020;
+  --on-gradient: #0b1020;
+  --engrave: rgb(255 255 255 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}
+:where([data-ck-theme="plastic"][data-ck-preset="lemon"]){
+  --a: #facc15;
+  --b: #fb923c;
+  --acc-d: #fef08a;
+  --acc-l: #713f12;
+  --on-a: #0b1020;
+  --on-b: #0b1020;
+  --on-gradient: #0b1020;
+  --engrave: rgb(255 255 255 / .45);
+  --gradient: linear-gradient(135deg, var(--a), var(--b));
+}

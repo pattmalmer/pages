@@ -231,6 +231,16 @@
    ]
   },
   {
+   "id": "clear-board",
+   "topic": "The Feed",
+   "src": 5,
+   "title": "Clearing the board",
+   "text": "When Matt says clear the board, chats close only requests that are reviewed and settled. Anything new, in progress, awaiting review or sent back stays open.",
+   "deps": [
+    "requests"
+   ]
+  },
+  {
    "id": "questions",
    "topic": "The Feed",
    "src": 5,
@@ -517,6 +527,12 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-11-29",
+   "title": "Clearing the board",
+   "text": "Only settled requests get closed; anything still in play stays.",
+   "rule": "clear-board"
+  },
   {
    "date": "2026-11-29",
    "title": "Publish without asking",

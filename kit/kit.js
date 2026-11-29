@@ -172,7 +172,9 @@
       ind.style.width = b.offsetWidth + "px"; ind.style.transform = "translateX(" + b.offsetLeft + "px)"; reveal(seg, b); }
     function set(v, user) { val = v; btns.forEach(function (b) { var on = b.dataset.v === String(v); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }); place(); if (user && o.onChange) o.onChange(v); }
     set(val);
-    if (window.ResizeObserver) new ResizeObserver(place).observe(seg); else setTimeout(place, 50);
+    /* the first time it gets a size, the highlight appears in place instead of sliding in from the left */
+    var placed = false; function first() { if (!placed && ind.isConnected && seg.offsetWidth) { placed = true; ind.style.transition = "none"; place(); void ind.offsetWidth; ind.style.transition = ""; } else place(); }
+    if (window.ResizeObserver) new ResizeObserver(first).observe(seg); else setTimeout(first, 50);
     Object.defineProperty(seg, "value", { get: function () { return val; } }); seg.setValue = function (v) { set(v); };
     return seg;
   };
@@ -580,24 +582,33 @@
     var box = h("div", { class: "ck-themepick" });
     /* o.save === false: apply only (an app that keeps the choice in its own database saves it in o.onChange) */
     var opt = o.save === false ? { save: false } : undefined, set = function (x) { T.set(x, opt); };
-    function paint() {
-      var s = T.get(), th = T.manifest.themes.filter(function (t) { return t.id === s.theme; })[0];
-      var kids = [];
-      if (!o.compact) kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Theme" }), h("div", { class: "ck-themes", role: "radiogroup", "aria-label": "Theme" }, T.manifest.themes.map(function (t) {
-        var b = h("button", { class: "ck-theme-o", type: "button", role: "radio", "aria-checked": String(t.id === s.theme), "aria-disabled": t.ready ? null : "true" }, h("b", { text: t.name }), h("small", { text: t.ready ? t.about : "Coming soon" }));
-        if (t.ready) b.addEventListener("click", function () { set({ theme: t.id }); }); return b; }))));
-      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Colours" }), h("div", { class: "ck-swatches", role: "radiogroup", "aria-label": "Colours" }, th.presets.map(function (p) {
-        var b = h("button", { class: "ck-swatch", type: "button", role: "radio", "aria-checked": String(p.id === s.preset), title: p.about }, h("i", { style: "--sw:linear-gradient(135deg," + p.a + "," + p.b + ")" }), h("b", { text: p.name }));
-        b.addEventListener("click", function () { set({ preset: p.id }); }); return b; }))));
-      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Light or dark" }), CK.segmented({ label: "Light or dark", value: s.mode, options: [{ value: "auto", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }], onChange: function (v) { set({ mode: v }); } })));
-      if (!o.compact) kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), CK.segmented({ label: "Text size", value: s.size, options: T.manifest.sizes.map(function (z) { return { value: z.id, label: z.id === "xl" ? "XL" : z.name }; }), onChange: function (v) { set({ size: v }); } })));
-      var f = document.activeElement && box.contains(document.activeElement) ? [].indexOf.call(box.querySelectorAll("button"), document.activeElement) : -1;
+    var themes = null, swatches = h("div", { class: "ck-swatches", role: "radiogroup", "aria-label": "Colours" }), shownTheme = null, mode = null, size = null;
+    function fillSwatches(th) { shownTheme = th.id; swatches.replaceChildren.apply(swatches, th.presets.map(function (p) {
+      var b = h("button", { class: "ck-swatch", type: "button", role: "radio", "data-v": p.id, title: p.about }, h("i", { style: "--sw:linear-gradient(135deg," + p.a + "," + p.b + ")" }), h("b", { text: p.name }));
+      b.addEventListener("click", function () { set({ preset: p.id }); }); return b; })); }
+    function build() {
+      var s = T.get(), kids = [];
+      if (!o.compact) { themes = h("div", { class: "ck-themes", role: "radiogroup", "aria-label": "Theme" }, T.manifest.themes.map(function (t) {
+          var b = h("button", { class: "ck-theme-o", type: "button", role: "radio", "data-v": t.id, "aria-disabled": t.ready ? null : "true" }, h("b", { text: t.name }), h("small", { text: t.ready ? t.about : "Coming soon" }));
+          if (t.ready) b.addEventListener("click", function () { set({ theme: t.id }); }); return b; }));
+        kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Theme" }), themes)); }
+      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Colours" }), swatches));
+      mode = CK.segmented({ label: "Light or dark", value: s.mode, options: [{ value: "auto", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }], onChange: function (v) { set({ mode: v }); } });
+      kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Light or dark" }), mode));
+      if (!o.compact) { size = CK.segmented({ label: "Text size", value: s.size, options: T.manifest.sizes.map(function (z) { return { value: z.id, label: z.id === "xl" ? "XL" : z.name }; }), onChange: function (v) { set({ size: v }); } });
+        kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), size)); }
       box.replaceChildren.apply(box, kids);
-      if (f > -1) { var nb = box.querySelectorAll("button")[f]; if (nb) nb.focus({ preventScroll: true }); }
     }
+    /* a change updates the picker in place (ticks and sliding highlights move; nothing is rebuilt), so nothing flashes or jumps.
+       Only the colour list is redrawn, and only when the theme itself changes. */
+    function sync() { var s = T.get(), th = T.manifest.themes.filter(function (t) { return t.id === s.theme; })[0];
+      if (th && th.id !== shownTheme) fillSwatches(th);
+      if (themes) [].forEach.call(themes.children, function (b) { b.setAttribute("aria-checked", String(b.dataset.v === s.theme)); });
+      [].forEach.call(swatches.children, function (b) { b.setAttribute("aria-checked", String(b.dataset.v === s.preset)); });
+      if (mode && mode.value !== s.mode) mode.setValue(s.mode); if (size && size.value !== s.size) size.setValue(s.size); }
+    build(); sync();
     /* a picker that has been on the page and then removed (a screen repainted) stops listening */
-    var seen = false, off = T.onChange(function (s) { if (box.isConnected) seen = true; else if (seen) { off(); return; } paint(); if (o.onChange) o.onChange(s); });
-    paint();
+    var seen = false, off = T.onChange(function (s) { if (box.isConnected) seen = true; else if (seen) { off(); return; } sync(); if (o.onChange) o.onChange(s); });
     return box;
   };
 

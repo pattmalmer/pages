@@ -462,3 +462,12 @@ body.ck{overflow-wrap:break-word}
 /* ring cards in a grid: one per row when two side by side would squeeze them (wider at larger text sizes) */
 .ck-grid:has(>.ck-card>.ck-ringcard){grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(17rem * var(--text-scale))),1fr))}
 .ck-grid>*,.ck-tiles>*,.ck-stack>*{min-width:0}
+
+/* ---------- tucking rows in the pinned band (r_home_spare_tile, Matt 1 Dec 2026) ---------- */
+.ck-appbar.is-tucked .ck-tuck{display:none}
+.ck-appbar:not(.is-tucked) .ck-tuck{animation:ck-tuck-in var(--dur) var(--ease)}
+@keyframes ck-tuck-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ck-appbar .ck-tuck{animation:none}}
+
+/* a wide child spans the whole grid row (e.g. the Spare this month tile under the budget rings) */
+.ck-grid>.is-wide{grid-column:1/-1}

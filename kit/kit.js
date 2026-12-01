@@ -483,7 +483,7 @@
     var menuBtn = o.menu === false ? null : CK.iconButton({ icon: "menu", label: "Menu" }), bellBtn = o.bell ? CK.iconButton({ icon: "bell", label: (o.bell.title || "Alerts") }) : null;
     var bars = h("div", { class: "ck-appbar-bars" }), bar = h("header", { class: "ck-appbar" }, h("div", { class: "ck-appbar-in" }, menuBtn, title, o.actions || null, bellBtn), bars);
     /* tabs and sub-tabs live inside the same pinned band as the header, so nothing shows through between them */
-    bar.setBars = function (list) { var h0 = bar.offsetHeight, y0 = window.scrollY; bars.replaceChildren.apply(bars, (list || []).filter(Boolean)); bars.hidden = !bars.children.length;
+    bar.setBars = function (list) { var h0 = bar.offsetHeight, y0 = window.scrollY; bars.replaceChildren.apply(bars, (list || []).filter(Boolean)); bars.hidden = !bars.children.length; bar.classList.remove("is-tucked"); tucked = false;
       /* keep what you're reading still when the band grows or shrinks; skip if the browser already did (scroll anchoring) */
       var d = bar.offsetHeight - h0; if (d && y0 > 0 && Math.abs(window.scrollY - y0 - d) > 1) window.scrollTo(0, y0 + d); };
     bar.setBars(o.bars);
@@ -510,6 +510,17 @@
       if (jump) { bar.style.transition = "none"; bar.classList.toggle("is-stuck", st); void bar.offsetWidth; requestAnimationFrame(function () { bar.style.transition = ""; }); }
       else bar.classList.toggle("is-stuck", st); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    /* rows marked .ck-tuck in the band (e.g. an account switch above the tabs) tuck away while you scroll down and come back
+       when you scroll up or reach the top, so the tabs stay in view. The page is held still when the band changes height. */
+    var tuckY = window.scrollY, run = 0, tucked = false, quiet = false;
+    function setTuck(on) { if (on === tucked || (on && !bars.querySelector(".ck-tuck"))) return; var h0 = bar.offsetHeight, y0 = window.scrollY;
+      tucked = on; bar.classList.toggle("is-tucked", on); var d = bar.offsetHeight - h0;
+      if (d && y0 > 0 && Math.abs(window.scrollY - y0 - d) > 1) { quiet = true; window.scrollTo(0, Math.max(0, y0 + d)); } tuckY = window.scrollY; run = 0; }
+    bar.untuck = function () { setTuck(false); };
+    window.addEventListener("scroll", function () { if (locks) return; var y = window.scrollY, dy = y - tuckY; tuckY = y;
+      if (quiet) { quiet = false; return; } if (y < 80) { run = 0; setTuck(false); return; } if (Math.abs(dy) > 160) { run = 0; return; }
+      run = (dy > 0) === (run > 0) ? run + dy : dy;
+      if (run > 40) setTuck(true); else if (run < -40) setTuck(false); }, { passive: true });
     bar.setTitle = function (t) { title.textContent = t; }; bar.setBell = function (items) { bellItems = items || []; seen = Math.min(seen, bellItems.length); paintBell(); };
     return bar;
   };

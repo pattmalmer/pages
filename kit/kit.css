@@ -429,7 +429,7 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 .ck-swatch[aria-checked="true"]{border-color:var(--focus);background:var(--tint-a)}
 
 /* ---------- glint: a slow shine across the main things (themes switch it on with --glint and --glint-anim) ---------- */
-.ck-btn--primary,.ck-btn--primary:hover,.ck-iconbtn--primary,.ck-chip[aria-pressed="true"],.ck-chip[aria-checked="true"],.ck-seg-ind,.ck-dock-b[aria-current="page"],.ck-fab,.ck-switchrow[aria-checked="true"] .ck-switch{background-image:var(--glint),var(--gradient);background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;animation:var(--glint-anim);text-shadow:var(--on-gradient-shadow);border-color:var(--primary-edge)}
+.ck-btn--primary,.ck-btn--primary:hover,.ck-iconbtn--primary,.ck-chip[aria-pressed="true"],.ck-chip[aria-checked="true"],.ck-seg-ind,.ck-dock-b[aria-current="page"],.ck-fab,.ck-switchrow[aria-checked="true"] .ck-switch{background-image:var(--glint),var(--gradient);background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;background-origin:border-box;animation:var(--glint-anim);text-shadow:var(--on-gradient-shadow);border-color:var(--primary-edge)}
 .ck-seg-ind,.ck-switchrow[aria-checked="true"] .ck-switch{box-shadow:inset 0 0 0 var(--stroke) var(--primary-edge),var(--glow)}
 .ck-tick[aria-checked="true"]::before{border-color:var(--primary-edge)}
 .ck-fab.is-on{animation:ck-breathe 1.6s ease-in-out infinite}

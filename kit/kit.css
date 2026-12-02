@@ -429,11 +429,31 @@ textarea.ck-input{padding:var(--space-3) var(--space-4);min-height:96px;resize:v
 .ck-swatch[aria-checked="true"]{border-color:var(--focus);background:var(--tint-a)}
 
 /* ---------- glint: a slow shine across the main things (themes switch it on with --glint and --glint-anim) ---------- */
-.ck-btn--primary,.ck-btn--primary:hover,.ck-iconbtn--primary,.ck-chip[aria-pressed="true"],.ck-chip[aria-checked="true"],.ck-seg-ind,.ck-dock-b[aria-current="page"],.ck-fab,.ck-switchrow[aria-checked="true"] .ck-switch{background-image:var(--glint),var(--gradient);background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;background-origin:border-box;animation:var(--glint-anim);text-shadow:var(--on-gradient-shadow);border-color:var(--primary-edge)}
+.ck-btn--primary,.ck-btn--primary:hover,.ck-iconbtn--primary,.ck-chip[aria-pressed="true"],.ck-chip[aria-checked="true"],.ck-seg-ind,.ck-dock-b[aria-current="page"],.ck-fab,.ck-switchrow[aria-checked="true"] .ck-switch{background-image:var(--glint),var(--gradient);background-size:var(--glint-size,300% 100%),100% 100%;background-repeat:var(--glint-repeat,no-repeat),no-repeat;background-position:100% 0,0 0;background-origin:border-box;animation:var(--glint-anim);text-shadow:var(--on-gradient-shadow);border-color:var(--primary-edge)}
 .ck-seg-ind,.ck-switchrow[aria-checked="true"] .ck-switch{box-shadow:inset 0 0 0 var(--stroke) var(--primary-edge),var(--glow)}
 .ck-tick[aria-checked="true"]::before{border-color:var(--primary-edge)}
 .ck-fab.is-on{animation:ck-breathe 1.6s ease-in-out infinite}
 @keyframes ck-glint{0%,8%{background-position:100% 0,0 0}50%,100%{background-position:0% 0,0 0}}
+/* flares and sparkles (Glass, Mineral): a light that fades in where it is and fades away, never moving.
+   kit.js picks a new spot and a new random wait for every element each time, so they never fall into a pattern */
+.ck-btn--primary::before,.ck-iconbtn--primary::before,.ck-chip[aria-pressed="true"]::before,.ck-chip[aria-checked="true"]::before,.ck-seg-ind::before,.ck-dock-b[aria-current="page"]::before,.ck-fab::before,.ck-switchrow[aria-checked="true"] .ck-switch::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0}
+/* Glass: rainbow ripples. kit.js sets a random angle (--fa) and speed (--fdur) each time */
+[data-ck-theme="glass"] .is-flare::before{background:linear-gradient(var(--fa,115deg), transparent 0 34%, rgb(255 110 120 / .3) 39%, rgb(255 205 90 / .32) 43%, rgb(130 235 150 / .3) 47%, rgb(110 175 255 / .3) 51%, rgb(185 120 255 / .26) 55%, transparent 60% 68%, rgb(255 205 90 / .14) 72%, rgb(110 175 255 / .14) 76%, transparent 80%) 100% 100% / 280% 280% no-repeat;animation:ck-ripple var(--fdur,2s) ease-in-out both}
+@keyframes ck-ripple{0%{background-position:100% 100%;opacity:0}18%{opacity:1}80%{opacity:1}100%{background-position:0 0;opacity:0}}
+/* Mineral: a four-point sparkle appears, spreads its spokes, then glows as it fades */
+[data-ck-theme="mineral"] .is-flare::before{inset:auto;left:var(--fx,30%);top:var(--fy,40%);width:var(--flare-size);height:var(--flare-size);border-radius:0;
+  background:radial-gradient(circle, #fff 0 7%, rgb(255 255 255 / .55) 13%, transparent 30%),linear-gradient(transparent 47%, rgb(255 255 255 / .9) 50%, transparent 53%),linear-gradient(90deg, transparent 47%, rgb(255 255 255 / .9) 50%, transparent 53%),linear-gradient(45deg, transparent 48.5%, rgb(255 255 255 / .45) 50%, transparent 51.5%) center / 62% 62% no-repeat,linear-gradient(-45deg, transparent 48.5%, rgb(255 255 255 / .45) 50%, transparent 51.5%) center / 62% 62% no-repeat;
+  animation:ck-twinkle-burst var(--fdur,1.5s) ease-out both}
+@keyframes ck-twinkle-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0deg);filter:drop-shadow(0 0 0 transparent)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(.7) rotate(15deg);filter:drop-shadow(0 0 2px #fff)}
+  55%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(32deg);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px var(--a))}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(45deg);filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px var(--a))}}
+.ck-dock-b,.ck-fab,.ck-iconbtn--primary{position:relative}
+/* the light sits on the button's colour but under its words, so text stays readable while it shines */
+.ck-btn--primary,.ck-iconbtn--primary,.ck-chip[aria-pressed="true"],.ck-chip[aria-checked="true"],.ck-dock-b[aria-current="page"],.ck-fab{isolation:isolate}
+.ck-btn--primary::before,.ck-iconbtn--primary::before,.ck-chip[aria-pressed="true"]::before,.ck-chip[aria-checked="true"]::before,.ck-dock-b[aria-current="page"]::before,.ck-fab::before{z-index:-1}
+
 
 @media (prefers-reduced-motion:reduce){.ck *,.ck *::before,.ck *::after{transition-duration:.01s!important;animation-duration:.01s!important}}
 button.ck-bell-i{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:var(--tap)}
@@ -471,3 +491,72 @@ body.ck{overflow-wrap:break-word}
 
 /* a wide child spans the whole grid row (e.g. the Spare this month tile under the budget rings) */
 .ck-grid>.is-wide{grid-column:1/-1}
+
+/* ---------- theme backgrounds (Matt, 2 Dec 2026): each theme draws its own slow scene behind everything.
+   Colours come from the theme's own two colours, kept soft so text on the page always reads. CK.init({background:false}) leaves it out. ---------- */
+body.ck{isolation:isolate}
+.ck-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ck-bg i{position:absolute;display:none;will-change:transform}
+@keyframes ck-drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes ck-bob{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(var(--dy)) rotate(var(--r))}}
+@keyframes ck-spin{to{transform:rotate(1turn)}}
+@keyframes ck-sweep{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+@keyframes ck-twinkle{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0deg)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* Glass: hard-candy drops drifting very slowly, big and small, so the frosted panes have something to show through */
+[data-ck-theme="glass"] .ck-bg i:nth-child(-n+8){display:block;width:var(--s);height:calc(var(--s) * .82);left:var(--x);top:var(--y);border-radius:46% 54% 52% 48% / 55% 48% 52% 45%;
+  background:radial-gradient(circle at 30% 26%, rgb(255 255 255 / .7) 0 5%, rgb(255 255 255 / 0) 16%),radial-gradient(circle at 70% 80%, color-mix(in srgb, var(--c) 60%, #000) 0, transparent 60%),linear-gradient(150deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c));
+  box-shadow:inset 0 -8px 22px rgb(0 0 0 / .14),inset 0 6px 16px rgb(255 255 255 / .4);opacity:.55;animation:ck-drift var(--t) ease-in-out infinite alternate}
+[data-ck-scheme="dark"][data-ck-theme="glass"] .ck-bg i{opacity:.46}
+.ck-bg i:nth-child(1){--s:38vmin;--x:-6vmin;--y:10vh;--c:var(--a);--t:34s;--dx:30vmin;--dy:26vh;--r:25deg}
+.ck-bg i:nth-child(2){--s:26vmin;--x:66vw;--y:4vh;--c:var(--b);--t:28s;--dx:-28vmin;--dy:34vh;--r:-30deg}
+.ck-bg i:nth-child(3){--s:44vmin;--x:52vw;--y:58vh;--c:color-mix(in srgb, var(--a) 50%, var(--b));--t:40s;--dx:-34vmin;--dy:-24vh;--r:18deg}
+.ck-bg i:nth-child(4){--s:12vmin;--x:30vw;--y:30vh;--c:var(--b);--t:22s;--dx:30vmin;--dy:30vh;--r:-40deg}
+.ck-bg i:nth-child(5){--s:9vmin;--x:80vw;--y:40vh;--c:var(--a);--t:19s;--dx:-30vmin;--dy:26vh;--r:50deg}
+.ck-bg i:nth-child(6){--s:20vmin;--x:6vw;--y:66vh;--c:color-mix(in srgb, var(--b) 70%, #fff);--t:31s;--dx:36vmin;--dy:-22vh;--r:-22deg}
+.ck-bg i:nth-child(7){--s:7vmin;--x:46vw;--y:12vh;--c:color-mix(in srgb, var(--a) 70%, #fff);--t:17s;--dx:-24vmin;--dy:36vh;--r:60deg}
+.ck-bg i:nth-child(8){--s:15vmin;--x:72vw;--y:80vh;--c:var(--a);--t:26s;--dx:-38vmin;--dy:-26vh;--r:-35deg}
+
+/* Metallic: a big spun-metal disc turning very slowly, fine diagonal brushing over the page, and a light sweep now and then */
+[data-ck-theme="metallic"] .ck-bg i:nth-child(1){display:block;width:130vmax;height:130vmax;right:-62vmax;top:-58vmax;border-radius:50%;
+  background:repeating-radial-gradient(circle, rgb(255 255 255 / .035) 0 1px, rgb(0 0 0 / .03) 1px 2px, transparent 2px 4px),conic-gradient(from 10deg, rgb(255 255 255 / .22), rgb(0 0 0 / .14) 12%, rgb(255 255 255 / .18) 26%, rgb(0 0 0 / .1) 40%, rgb(255 255 255 / .24) 52%, rgb(0 0 0 / .14) 66%, rgb(255 255 255 / .16) 80%, rgb(0 0 0 / .1) 90%, rgb(255 255 255 / .22)),color-mix(in srgb, var(--a) 30%, transparent);
+  box-shadow:inset 0 0 0 2px rgb(255 255 255 / .12),0 0 60px rgb(0 0 0 / .18);opacity:.75;animation:ck-spin 360s linear infinite}
+[data-ck-theme="metallic"] .ck-bg i:nth-child(2){display:block;inset:0;background:repeating-linear-gradient(-45deg, rgb(255 255 255 / .07) 0 1px, rgb(0 0 0 / .055) 1px 2px, transparent 2px 3px, rgb(255 255 255 / .035) 3px 4px, transparent 4px 6px)}
+[data-ck-theme="metallic"] .ck-bg i:nth-child(3){display:block;inset:-20% -60%;background:linear-gradient(115deg, transparent 44%, rgb(255 255 255 / .12) 49%, rgb(255 255 255 / .03) 52%, transparent 56%);animation:ck-sweep 16s ease-in-out infinite}
+[data-ck-theme="metallic"] .ck-bg i:nth-child(4){display:block;width:70vmax;height:70vmax;left:-38vmax;bottom:-40vmax;border-radius:50%;
+  background:repeating-radial-gradient(circle, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px),conic-gradient(from 200deg, rgb(255 255 255 / .16), rgb(0 0 0 / .12) 20%, rgb(255 255 255 / .14) 45%, rgb(0 0 0 / .1) 70%, rgb(255 255 255 / .16)),color-mix(in srgb, var(--b) 26%, transparent);opacity:.6;animation:ck-spin 480s linear infinite reverse}
+
+/* Plastic: a soft, moving gradient of the theme's colours: three big colour pools drift on their own,
+   and slide a little further as you scroll the page (where the browser supports scroll-linked animation) */
+[data-ck-theme="plastic"] .ck-bg i:nth-child(-n+3){display:block;width:110vmax;height:110vmax;left:var(--x);top:var(--y);border-radius:50%;
+  background:radial-gradient(circle, var(--c) 0, color-mix(in srgb, var(--c) 40%, transparent) 38%, transparent 68%);opacity:.5;animation:ck-drift var(--t) ease-in-out infinite alternate}
+[data-ck-scheme="dark"][data-ck-theme="plastic"] .ck-bg i:nth-child(-n+3){opacity:.42}
+[data-ck-theme="plastic"] .ck-bg i:nth-child(1){--x:-55vmax;--y:-50vmax;--c:var(--a);--t:21s;--dx:30vw;--dy:24vh;--r:0deg;--sx:10vw;--sy:30vh}
+[data-ck-theme="plastic"] .ck-bg i:nth-child(2){--x:40vw;--y:-20vmax;--c:var(--b);--t:27s;--dx:-34vw;--dy:30vh;--r:0deg;--sx:-14vw;--sy:-20vh}
+[data-ck-theme="plastic"] .ck-bg i:nth-child(3){--x:-20vmax;--y:45vh;--c:color-mix(in srgb, var(--a) 50%, var(--b));--t:24s;--dx:40vw;--dy:-26vh;--r:0deg;--sx:20vw;--sy:-30vh}
+@keyframes ck-scrollshift{to{translate:var(--sx) var(--sy)}}
+@supports (animation-timeline: scroll()){
+  [data-ck-theme="plastic"] .ck-bg i:nth-child(-n+3){animation:ck-drift var(--t) ease-in-out infinite alternate,ck-scrollshift linear both;animation-timeline:auto,scroll(root)}
+}
+
+/* Mineral: two geodes cut open, half off the screen: banded agate rings around a cavity lined with tiny crystals
+   in the theme's colours, and sparkles that wink on and off at random spots (kit.js) */
+[data-ck-theme="mineral"] .ck-bg i:nth-child(-n+4){display:block;width:var(--s);height:var(--s);left:calc(var(--cx) - var(--s) / 2);top:calc(var(--cy) - var(--s) / 2);border-radius:47% 53% 50% 50% / 52% 48% 52% 48%}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(odd):nth-child(-n+4){
+  background:repeating-radial-gradient(circle, color-mix(in srgb, var(--a) 30%, rgb(60 62 70)) 0 1.6vmin, color-mix(in srgb, var(--b) 45%, rgb(30 32 38)) 1.6vmin 2.4vmin, color-mix(in srgb, var(--a) 18%, rgb(150 152 160)) 2.4vmin 2.8vmin, color-mix(in srgb, var(--b) 30%, rgb(44 46 54)) 2.8vmin 4vmin);
+  box-shadow:0 0 0 1.2vmin color-mix(in srgb, var(--b) 25%, rgb(36 38 44)),0 20px 60px rgb(0 0 0 / .3);opacity:.6}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(even):nth-child(-n+4){
+  background:radial-gradient(circle, color-mix(in srgb, var(--b) 60%, #000) 0 14%, transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpolygon points='-1.6,-3.2 8.6,-2.5 1.4,8.1' fill='%23fff' fill-opacity='0.08'/%3E%3Cpolygon points='8.6,-2.5 13.2,16.1 1.4,8.1' fill='%23fff' fill-opacity='0.09'/%3E%3Cpolygon points='1.4,8.1 13.2,16.1 12.7,23.1' fill='%23000' fill-opacity='0.08'/%3E%3Cpolygon points='1.4,8.1 12.7,23.1 0.3,22.8' fill='%23fff' fill-opacity='0.13'/%3E%3Cpolygon points='0.3,22.8 12.7,23.1 16.3,31.9' fill='%23000' fill-opacity='0.19'/%3E%3Cpolygon points='0.3,22.8 16.3,31.9 -4.0,36.1' fill='%23000' fill-opacity='0.12'/%3E%3Cpolygon points='-4.0,36.1 16.3,31.9 -4.2,47.4' fill='%23000' fill-opacity='0.05'/%3E%3Cpolygon points='15.3,46.1 8.8,56.5 -3.9,56.3' fill='%23000' fill-opacity='0.10'/%3E%3Cpolygon points='-3.9,56.3 8.8,56.5 10.3,74.9' fill='%23fff' fill-opacity='0.18'/%3E%3Cpolygon points='-3.9,56.3 10.3,74.9 -0.7,75.0' fill='%23fff' fill-opacity='0.05'/%3E%3Cpolygon points='-0.7,75.0 10.3,74.9 8.6,81.5' fill='%23fff' fill-opacity='0.11'/%3E%3Cpolygon points='-0.7,75.0 8.6,81.5 -1.6,80.8' fill='%23fff' fill-opacity='0.04'/%3E%3Cpolygon points='8.6,-2.5 21.1,0.7 25.3,10.8' fill='%23fff' fill-opacity='0.12'/%3E%3Cpolygon points='8.6,-2.5 25.3,10.8 13.2,16.1' fill='%23fff' fill-opacity='0.23'/%3E%3Cpolygon points='13.2,16.1 25.3,10.8 12.7,23.1' fill='%23fff' fill-opacity='0.10'/%3E%3Cpolygon points='25.3,10.8 24.4,20.0 12.7,23.1' fill='%23fff' fill-opacity='0.12'/%3E%3Cpolygon points='16.3,31.9 20.0,33.3 25.6,47.3' fill='%23000' fill-opacity='0.05'/%3E%3Cpolygon points='16.3,31.9 25.6,47.3 15.3,46.1' fill='%23fff' fill-opacity='0.12'/%3E%3Cpolygon points='15.3,46.1 22.3,60.8 8.8,56.5' fill='%23fff' fill-opacity='0.05'/%3E%3Cpolygon points='8.8,56.5 22.3,60.8 10.3,74.9' fill='%23000' fill-opacity='0.06'/%3E%3Cpolygon points='22.3,60.8 23.6,70.2 10.3,74.9' fill='%23000' fill-opacity='0.04'/%3E%3Cpolygon points='21.1,0.7 38.7,1.8 25.3,10.8' fill='%23fff' fill-opacity='0.12'/%3E%3Cpolygon points='38.7,1.8 33.7,12.7 25.3,10.8' fill='%23fff' fill-opacity='0.21'/%3E%3Cpolygon points='25.3,10.8 33.7,12.7 24.4,20.0' fill='%23000' fill-opacity='0.09'/%3E%3Cpolygon points='33.7,12.7 36.2,27.4 24.4,20.0' fill='%23fff' fill-opacity='0.22'/%3E%3Cpolygon points='20.0,33.3 38.1,34.1 25.6,47.3' fill='%23000' fill-opacity='0.08'/%3E%3Cpolygon points='38.1,34.1 40.4,44.5 25.6,47.3' fill='%23000' fill-opacity='0.10'/%3E%3Cpolygon points='25.6,47.3 40.4,44.5 35.3,62.3' fill='%23fff' fill-opacity='0.10'/%3E%3Cpolygon points='25.6,47.3 35.3,62.3 22.3,60.8' fill='%23fff' fill-opacity='0.19'/%3E%3Cpolygon points='22.3,60.8 35.3,62.3 23.6,70.2' fill='%23fff' fill-opacity='0.25'/%3E%3Cpolygon points='23.6,70.2 32.8,71.9 21.1,84.7' fill='%23fff' fill-opacity='0.09'/%3E%3Cpolygon points='32.8,71.9 38.7,85.8 21.1,84.7' fill='%23fff' fill-opacity='0.08'/%3E%3Cpolygon points='38.7,1.8 43.8,1.5 50.4,12.7' fill='%23000' fill-opacity='0.18'/%3E%3Cpolygon points='33.7,12.7 50.4,12.7 51.4,22.3' fill='%23000' fill-opacity='0.17'/%3E%3Cpolygon points='33.7,12.7 51.4,22.3 36.2,27.4' fill='%23fff' fill-opacity='0.19'/%3E%3Cpolygon points='36.2,27.4 51.4,22.3 38.1,34.1' fill='%23000' fill-opacity='0.16'/%3E%3Cpolygon points='51.4,22.3 49.8,36.9 38.1,34.1' fill='%23000' fill-opacity='0.07'/%3E%3Cpolygon points='38.1,34.1 49.8,36.9 40.4,44.5' fill='%23fff' fill-opacity='0.22'/%3E%3Cpolygon points='40.4,44.5 48.7,47.6 51.1,64.1' fill='%23fff' fill-opacity='0.25'/%3E%3Cpolygon points='40.4,44.5 51.1,64.1 35.3,62.3' fill='%23000' fill-opacity='0.07'/%3E%3Cpolygon points='35.3,62.3 51.1,64.1 47.8,73.5' fill='%23fff' fill-opacity='0.24'/%3E%3Cpolygon points='43.8,1.5 56.0,1.8 50.4,12.7' fill='%23fff' fill-opacity='0.16'/%3E%3Cpolygon points='56.0,1.8 61.3,16.5 50.4,12.7' fill='%23fff' fill-opacity='0.04'/%3E%3Cpolygon points='50.4,12.7 61.3,16.5 51.4,22.3' fill='%23000' fill-opacity='0.12'/%3E%3Cpolygon points='49.8,36.9 59.0,37.5 55.6,47.7' fill='%23fff' fill-opacity='0.10'/%3E%3Cpolygon points='49.8,36.9 55.6,47.7 48.7,47.6' fill='%23fff' fill-opacity='0.17'/%3E%3Cpolygon points='48.7,47.6 55.6,47.7 57.0,56.5' fill='%23fff' fill-opacity='0.07'/%3E%3Cpolygon points='51.1,64.1 57.0,56.5 56.0,74.4' fill='%23000' fill-opacity='0.13'/%3E%3Cpolygon points='47.8,73.5 56.0,85.8 43.8,85.5' fill='%23000' fill-opacity='0.13'/%3E%3Cpolygon points='56.0,1.8 68.6,-2.3 61.3,16.5' fill='%23fff' fill-opacity='0.14'/%3E%3Cpolygon points='68.6,-2.3 71.0,15.4 61.3,16.5' fill='%23fff' fill-opacity='0.04'/%3E%3Cpolygon points='61.3,16.5 71.0,15.4 62.9,22.0' fill='%23fff' fill-opacity='0.14'/%3E%3Cpolygon points='71.0,15.4 68.2,23.5 62.9,22.0' fill='%23000' fill-opacity='0.13'/%3E%3Cpolygon points='62.9,22.0 68.2,23.5 72.5,39.5' fill='%23000' fill-opacity='0.13'/%3E%3Cpolygon points='62.9,22.0 72.5,39.5 59.0,37.5' fill='%23000' fill-opacity='0.06'/%3E%3Cpolygon points='59.0,37.5 72.5,39.5 55.6,47.7' fill='%23fff' fill-opacity='0.10'/%3E%3Cpolygon points='72.5,39.5 74.9,51.3 55.6,47.7' fill='%23000' fill-opacity='0.12'/%3E%3Cpolygon points='55.6,47.7 74.9,51.3 57.0,56.5' fill='%23000' fill-opacity='0.19'/%3E%3Cpolygon points='74.9,51.3 70.0,59.2 57.0,56.5' fill='%23fff' fill-opacity='0.17'/%3E%3Cpolygon points='57.0,56.5 70.0,59.2 56.0,74.4' fill='%23000' fill-opacity='0.15'/%3E%3Cpolygon points='70.0,59.2 70.7,75.5 56.0,74.4' fill='%23000' fill-opacity='0.13'/%3E%3Cpolygon points='56.0,74.4 68.6,81.7 56.0,85.8' fill='%23000' fill-opacity='0.18'/%3E%3Cpolygon points='68.6,-2.3 82.4,-3.2 71.0,15.4' fill='%23fff' fill-opacity='0.16'/%3E%3Cpolygon points='71.0,15.4 85.4,8.1 68.2,23.5' fill='%23fff' fill-opacity='0.07'/%3E%3Cpolygon points='85.4,8.1 84.3,22.8 68.2,23.5' fill='%23fff' fill-opacity='0.06'/%3E%3Cpolygon points='68.2,23.5 84.3,22.8 80.0,36.1' fill='%23fff' fill-opacity='0.19'/%3E%3Cpolygon points='68.2,23.5 80.0,36.1 72.5,39.5' fill='%23000' fill-opacity='0.18'/%3E%3Cpolygon points='72.5,39.5 80.0,36.1 79.8,47.4' fill='%23000' fill-opacity='0.15'/%3E%3Cpolygon points='72.5,39.5 79.8,47.4 74.9,51.3' fill='%23fff' fill-opacity='0.23'/%3E%3Cpolygon points='74.9,51.3 79.8,47.4 70.0,59.2' fill='%23fff' fill-opacity='0.25'/%3E%3Cpolygon points='79.8,47.4 80.1,56.3 70.0,59.2' fill='%23fff' fill-opacity='0.15'/%3E%3Cpolygon points='80.1,56.3 83.3,75.0 70.7,75.5' fill='%23fff' fill-opacity='0.13'/%3E%3Cpolygon points='70.7,75.5 83.3,75.0 68.6,81.7' fill='%23fff' fill-opacity='0.08'/%3E%3Cpolygon points='83.3,75.0 82.4,80.8 68.6,81.7' fill='%23fff' fill-opacity='0.20'/%3E%3C/svg%3E") 0 0 / 10vmin 10vmin,
+    radial-gradient(circle, var(--b) 0, var(--a) 55%, color-mix(in srgb, var(--a) 55%, #fff) 100%);
+  box-shadow:inset 0 0 3vmin color-mix(in srgb, var(--a) 60%, #fff),0 0 4vmin color-mix(in srgb, var(--a) 40%, transparent);opacity:.7}
+[data-ck-scheme="light"][data-ck-theme="mineral"] .ck-bg i:nth-child(-n+4){opacity:.45}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(1){--s:78vmin;--cx:100vw;--cy:100vh}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(2){--s:52vmin;--cx:100vw;--cy:100vh}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(3){--s:46vmin;--cx:0vw;--cy:8vh}
+[data-ck-theme="mineral"] .ck-bg i:nth-child(4){--s:30vmin;--cx:0vw;--cy:8vh}
+[data-ck-theme="mineral"] .ck-bg i.ck-tw{display:block;width:4vmin;height:4vmin;min-width:18px;min-height:18px;left:var(--x,50%);top:var(--y,50%);opacity:0;transform:scale(.3) rotate(0deg);
+  background:radial-gradient(circle, #fff 0 10%, transparent 38%),linear-gradient(transparent 46%, rgb(255 255 255 / .95) 50%, transparent 54%),linear-gradient(90deg, transparent 46%, rgb(255 255 255 / .95) 50%, transparent 54%);
+  filter:drop-shadow(0 0 5px var(--a));transition:opacity .4s ease,transform .5s ease}
+[data-ck-theme="mineral"] .ck-bg i.ck-tw.is-on{opacity:1;transform:scale(1) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ck-bg i,.ck-btn--primary,.ck-iconbtn--primary,.ck-chip,.ck-seg-ind,.ck-dock-b,.ck-fab,.ck-switch{animation:none!important}.is-flare::before{animation:none!important}.ck-bg i.ck-tw.is-on{opacity:0!important}}

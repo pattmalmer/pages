@@ -70,8 +70,42 @@
   var vvMax = 0;
   CK.keyboardUp = function () { var vv = window.visualViewport; if (!vv) return true; vvMax = Math.max(vvMax, vv.height); return vv.height < vvMax - 120; };
   if (window.visualViewport) { visualViewport.addEventListener("resize", function () { CK.keyboardUp(); }); window.addEventListener("orientationchange", function () { vvMax = 0; }); }
-  CK.init = function () {
+  CK.init = function (o) {
+    o = o || {};
     document.body.classList.add("ck");
+    /* the theme's moving background (candy in Glass, spun metal in Metallic, toys in Plastic, crystals in Mineral).
+       It sits behind everything and never takes a tap. CK.init({ background: false }) leaves it out (an app with its own scene). */
+    if (o.background !== false && !document.querySelector(".ck-bg")) {
+      var bg = document.createElement("div"); bg.className = "ck-bg"; bg.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 12; i++) bg.appendChild(document.createElement("i"));
+      document.body.prepend(bg);
+    }
+    /* flares and sparkles (themes that have them set --flare-every "min max" in seconds): every main button, selected chip
+       and tab gets its own random wait, then plays its light once (a random spot, angle and speed), then waits a new random time. */
+    var FL = ".ck-btn--primary,.ck-iconbtn--primary,.ck-chip[aria-pressed='true'],.ck-chip[aria-checked='true'],.ck-seg-ind,.ck-dock-b[aria-current='page'],.ck-fab,.ck-switchrow[aria-checked='true'] .ck-switch";
+    var cfg = null, rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var readCfg = function () { var cs = getComputedStyle(document.documentElement), ev = (cs.getPropertyValue("--flare-every") || "0").trim().split(/\s+/).map(Number);
+      var du = (cs.getPropertyValue("--flare-dur") || "1").trim().split(/\s+/).map(Number);
+      cfg = ev[0] > 0 ? { min: ev[0] * 1000, max: (ev[1] || ev[0]) * 1000, dmin: du[0] * 1000, dmax: (du[1] || du[0]) * 1000 } : null; };
+    var tws = [].slice.call(document.querySelectorAll(".ck-bg i")).slice(6, 11); tws.forEach(function (t) { t.classList.add("ck-tw"); });
+    var tick = function () {
+      if (!cfg || document.hidden || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+      var now = Date.now();
+      [].forEach.call(document.querySelectorAll(FL), function (el) {
+        if (!el.__fn) { el.__fn = now + rnd(0, cfg.max); return; }
+        if (now < el.__fn) return;
+        if (el.__fo) { el.classList.remove("is-flare"); el.__fo = false; el.__fn = now + rnd(cfg.min, cfg.max); }
+        else { var d = Math.round(rnd(cfg.dmin, cfg.dmax)); el.style.setProperty("--fx", Math.round(rnd(10, 90)) + "%"); el.style.setProperty("--fy", Math.round(rnd(15, 85)) + "%");
+          el.style.setProperty("--fa", Math.round(rnd(0, 360)) + "deg"); el.style.setProperty("--fdur", d + "ms"); el.classList.add("is-flare"); el.__fo = true; el.__fn = now + d + 60; }
+      });
+      if (tws[0] && getComputedStyle(tws[0]).display !== "none") tws.forEach(function (t) {
+        if (!t.__fn) { t.__fn = now + rnd(0, 4000); return; } if (now < t.__fn) return;
+        if (t.__fo) { t.classList.remove("is-on"); t.__fo = false; t.__fn = now + rnd(1500, 7000); }
+        else { t.style.setProperty("--x", Math.round(rnd(4, 92)) + "vw"); t.style.setProperty("--y", Math.round(rnd(6, 90)) + "vh"); t.classList.add("is-on"); t.__fo = true; t.__fn = now + rnd(500, 1100); }
+      });
+    };
+    readCfg(); if (window.CKTheme) CKTheme.onChange(function () { setTimeout(readCfg, 0); });
+    setInterval(tick, 200);
     if (!document.getElementById("ck-defs")) {
       var d = document.createElementNS("http://www.w3.org/2000/svg", "svg"); d.id = "ck-defs"; d.setAttribute("aria-hidden", "true");
       d.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");

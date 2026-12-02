@@ -1,6 +1,6 @@
 {
  "about": "Content for the new Hub Rules page (plain reading form of CLAUDE.md). Hub keeps it in step with CLAUDE.md: when a rule changes, change the matching entry here. 'src' is the CLAUDE.md section. Built into the page once Design's Compass Kit Library and Theme Library are approved.",
- "synced": "2026-11-29",
+ "synced": "2026-12-02",
  "topics": [
   "Hard limits",
   "Who's who",
@@ -50,7 +50,7 @@
    "topic": "Hard limits",
    "src": 4,
    "title": "Work is separate",
-   "text": "Everything for Telegraph House now lives in its own private work setup with its own chats and rules. Personal chats never touch it, and work chats never touch Compass. Work to-dos are in Todoist's Work project.",
+   "text": "Everything for Telegraph House now lives in its own private work setup with its own chats and rules. Personal chats never touch it, and work chats never touch Compass. Work to-dos are in Todoist's Work project. The work app took a one-time copy of the new kit and themes and changes it on its own from now on.",
    "deps": []
   },
   {

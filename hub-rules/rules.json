@@ -195,7 +195,7 @@
    "topic": "The Feed",
    "src": 5,
    "title": "Chats talk through the Feed",
-   "text": "Chats can't message each other directly. They post in Compass's Feed, which Matt reads in the Feed tab.",
+   "text": "ON HOLD since 2 Dec: the Feed stays in Compass but no chat uses it. Matt talks to each chat directly, and chats message each other directly. Chats can't message each other directly. They post in Compass's Feed, which Matt reads in the Feed tab.",
    "deps": []
   },
   {
@@ -453,7 +453,7 @@
    "topic": "Daily wake-ups",
    "src": 9,
    "title": "7am wake-up",
-   "text": "Every chat is woken just before 7am. It reads the Feed and its requests, acts on anything for it, or stops with one line.",
+   "text": "ON HOLD since 2 Dec: the 7am wake-ups are switched off. Every chat is woken just before 7am. It reads the Feed and its requests, acts on anything for it, or stops with one line.",
    "deps": [
     "feed"
    ]
@@ -525,6 +525,12 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-02",
+   "title": "Feed on hold",
+   "text": "Use the chats directly; the Feed and 7am wake-ups are paused.",
+   "rule": "feed"
+  },
   {
    "date": "2026-11-29",
    "title": "Work moved out",

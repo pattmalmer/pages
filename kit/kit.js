@@ -88,6 +88,7 @@
       var du = (cs.getPropertyValue("--flare-dur") || "1").trim().split(/\s+/).map(Number);
       cfg = ev[0] > 0 ? { min: ev[0] * 1000, max: (ev[1] || ev[0]) * 1000, dmin: du[0] * 1000, dmax: (du[1] || du[0]) * 1000 } : null; };
     var tws = [].slice.call(document.querySelectorAll(".ck-bg i")).slice(6, 11); tws.forEach(function (t) { t.classList.add("ck-tw"); });
+    var cands = [].slice.call(document.querySelectorAll(".ck-bg i")).slice(0, 8);
     var tick = function () {
       if (!cfg || document.hidden || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
       var now = Date.now();
@@ -98,7 +99,13 @@
         else { var d = Math.round(rnd(cfg.dmin, cfg.dmax)); el.style.setProperty("--fx", Math.round(rnd(10, 90)) + "%"); el.style.setProperty("--fy", Math.round(rnd(15, 85)) + "%");
           el.style.setProperty("--fa", Math.round(rnd(0, 360)) + "deg"); el.style.setProperty("--fdur", d + "ms"); el.classList.add("is-flare"); el.__fo = true; el.__fn = now + d + 60; }
       });
-      if (tws[0] && getComputedStyle(tws[0]).display !== "none") tws.forEach(function (t) {
+      /* Glass candy: fade out, move while invisible, fade back in elsewhere */
+      if (document.documentElement.getAttribute("data-ck-theme") === "glass") cands.forEach(function (c) {
+        if (!c.__fn) { c.__fn = now + rnd(4000, 18000); return; } if (now < c.__fn) return;
+        if (!c.__out) { c.classList.add("is-gone"); c.__out = true; c.__fn = now + 2800; }
+        else { c.style.setProperty("--x", Math.round(rnd(-8, 78)) + "vw"); c.style.setProperty("--y", Math.round(rnd(-4, 78)) + "vh"); c.classList.remove("is-gone"); c.__out = false; c.__fn = now + rnd(12000, 26000); }
+      });
+      if (document.documentElement.getAttribute("data-ck-theme") === "mineral") tws.forEach(function (t) {
         if (!t.__fn) { t.__fn = now + rnd(0, 4000); return; } if (now < t.__fn) return;
         if (t.__fo) { t.classList.remove("is-on"); t.__fo = false; t.__fn = now + rnd(1500, 7000); }
         else { t.style.setProperty("--x", Math.round(rnd(4, 92)) + "vw"); t.style.setProperty("--y", Math.round(rnd(6, 90)) + "vh"); t.classList.add("is-on"); t.__fo = true; t.__fn = now + rnd(500, 1100); }

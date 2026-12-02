@@ -508,14 +508,18 @@ body.ck{isolation:isolate}
   background:radial-gradient(circle at 30% 26%, rgb(255 255 255 / .7) 0 5%, rgb(255 255 255 / 0) 16%),radial-gradient(circle at 70% 80%, color-mix(in srgb, var(--c) 60%, #000) 0, transparent 60%),linear-gradient(150deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c));
   box-shadow:inset 0 -8px 22px rgb(0 0 0 / .14),inset 0 6px 16px rgb(255 255 255 / .4);opacity:.55;animation:ck-drift var(--t) ease-in-out infinite alternate}
 [data-ck-scheme="dark"][data-ck-theme="glass"] .ck-bg i{opacity:.46}
-.ck-bg i:nth-child(1){--s:38vmin;--x:-6vmin;--y:10vh;--c:var(--a);--t:34s;--dx:30vmin;--dy:26vh;--r:25deg}
-.ck-bg i:nth-child(2){--s:26vmin;--x:66vw;--y:4vh;--c:var(--b);--t:28s;--dx:-28vmin;--dy:34vh;--r:-30deg}
-.ck-bg i:nth-child(3){--s:44vmin;--x:52vw;--y:58vh;--c:color-mix(in srgb, var(--a) 50%, var(--b));--t:40s;--dx:-34vmin;--dy:-24vh;--r:18deg}
-.ck-bg i:nth-child(4){--s:12vmin;--x:30vw;--y:30vh;--c:var(--b);--t:22s;--dx:30vmin;--dy:30vh;--r:-40deg}
-.ck-bg i:nth-child(5){--s:9vmin;--x:80vw;--y:40vh;--c:var(--a);--t:19s;--dx:-30vmin;--dy:26vh;--r:50deg}
-.ck-bg i:nth-child(6){--s:20vmin;--x:6vw;--y:66vh;--c:color-mix(in srgb, var(--b) 70%, #fff);--t:31s;--dx:36vmin;--dy:-22vh;--r:-22deg}
-.ck-bg i:nth-child(7){--s:7vmin;--x:46vw;--y:12vh;--c:color-mix(in srgb, var(--a) 70%, #fff);--t:17s;--dx:-24vmin;--dy:36vh;--r:60deg}
-.ck-bg i:nth-child(8){--s:15vmin;--x:72vw;--y:80vh;--c:var(--a);--t:26s;--dx:-38vmin;--dy:-26vh;--r:-35deg}
+/* Glass candy never slides across the screen: each drop drifts gently where it is, fades out, and fades back in
+   somewhere else a while later (kit.js picks the new spot and the timing at random) */
+[data-ck-theme="glass"] .ck-bg i:nth-child(-n+8){transition:opacity 2.6s ease-in-out}
+[data-ck-theme="glass"] .ck-bg i.is-gone{opacity:0!important}
+.ck-bg i:nth-child(1){--s:38vmin;--x:-6vmin;--y:10vh;--c:var(--a);--t:46s;--dx:7vmin;--dy:5vh;--r:25deg}
+.ck-bg i:nth-child(2){--s:26vmin;--x:66vw;--y:4vh;--c:var(--b);--t:40s;--dx:-6vmin;--dy:6vh;--r:-30deg}
+.ck-bg i:nth-child(3){--s:44vmin;--x:52vw;--y:58vh;--c:color-mix(in srgb, var(--a) 50%, var(--b));--t:52s;--dx:-8vmin;--dy:-5vh;--r:18deg}
+.ck-bg i:nth-child(4){--s:12vmin;--x:30vw;--y:30vh;--c:var(--b);--t:34s;--dx:6vmin;--dy:6vh;--r:-40deg}
+.ck-bg i:nth-child(5){--s:9vmin;--x:80vw;--y:40vh;--c:var(--a);--t:30s;--dx:-6vmin;--dy:5vh;--r:50deg}
+.ck-bg i:nth-child(6){--s:20vmin;--x:6vw;--y:66vh;--c:color-mix(in srgb, var(--b) 70%, #fff);--t:44s;--dx:7vmin;--dy:-5vh;--r:-22deg}
+.ck-bg i:nth-child(7){--s:7vmin;--x:46vw;--y:12vh;--c:color-mix(in srgb, var(--a) 70%, #fff);--t:28s;--dx:-5vmin;--dy:6vh;--r:60deg}
+.ck-bg i:nth-child(8){--s:15vmin;--x:72vw;--y:80vh;--c:var(--a);--t:38s;--dx:-7vmin;--dy:-5vh;--r:-35deg}
 
 /* Metallic: a big spun-metal disc turning very slowly, fine diagonal brushing over the page, and a light sweep now and then */
 [data-ck-theme="metallic"] .ck-bg i:nth-child(1){display:block;width:130vmax;height:130vmax;right:-62vmax;top:-58vmax;border-radius:50%;

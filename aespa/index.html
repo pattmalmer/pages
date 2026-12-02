@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aespa at The O2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/theme.css">
+<script src="../kit/theme.js"></script>
+<link rel="stylesheet" href="../kit/kit.css">
+<!-- Built from the Compass Kit Library and Theme Library only. No page CSS. Owner: 🏠 Home. Source: pattmalmer/claude projects/home/aespa/ (pages copy) -->
+<div id="bar"></div>
+<main class="ck-page" id="main"></main>
+<script src="../kit/kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  CK.init();
+  var main = document.getElementById("main");
+
+  /* The night: Sat 16 Jan 2027, The O2. Facts from Matt's Home notes (28 Nov 2026). */
+  var SHOW = new Date(2027, 0, 16);
+  function daysToGo() {
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((SHOW - today) / 864e5);
+  }
+  var d = daysToGo();
+  var countLabel = d > 1 ? d + " days" : d === 1 ? "Tomorrow" : d === 0 ? "Tonight" : "Done";
+  var countSub = d > 1 ? "to go" : d >= 0 ? "Sat 16 Jan" : "Hope it was brilliant";
+
+  function go(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var pin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinned-h")) || 0;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - pin - 8, behavior: "smooth" });
+  }
+  function wrap(id, node) { node.id = id; return node; }
+
+  function openSettings() {
+    CK.sheet({ title: "Settings", content: [CK.themePicker()] });
+  }
+
+  var bar = CK.appBar({
+    title: "Aespa at The O2",
+    menu: [
+      { id: "night", icon: "star", label: "The night", onSelect: function () { go("night"); } },
+      { id: "there", icon: "right", label: "Getting there", onSelect: function () { go("there"); } },
+      { id: "home", icon: "home", label: "Getting home", onSelect: function () { go("home"); } },
+      { id: "plan", icon: "todos", label: "Plan", onSelect: function () { go("plan"); } },
+      { id: "settings", icon: "settings", label: "Settings", onSelect: openSettings }
+    ],
+    current: "night",
+    bell: { title: "Coming up", items: [
+      { icon: "🌙", title: "Trains home sorted", text: "Last trains from Stratford to Ashford: 23:12, 23:48, 00:20.", onOpen: function () { go("home"); } }
+    ] }
+  });
+  document.getElementById("bar").replaceWith(bar);
+
+  main.append(
+    wrap("night", CK.card({ icon: "🎤", title: "The night", meta: "Saturday 16 January 2027 · The O2, North Greenwich", content: [
+      CK.tiles({ items: [
+        { label: "Countdown", value: countLabel, sub: countSub },
+        { label: "Doors", value: "6:30pm", sub: "Ends about 10:15 to 10:45pm" }
+      ] }),
+      CK.list({ items: [
+        { lead: "🎟️", title: "Concert tickets", meta: "In the O2 app", end: CK.tag({ label: "Bought", tone: "ok" }) },
+        { lead: "🚆", title: "Train tickets", meta: "Walmer to Stratford International (you're joining and leaving at Ashford). You: super off-peak day return. Kids: £1 returns.", end: CK.tag({ label: "Bought", tone: "ok" }) },
+        { lead: "🧒", title: "Going", meta: "You and the kids" }
+      ] })
+    ] })),
+
+    wrap("there", CK.card({ icon: "🚆", title: "Getting there", meta: "Head up early in the day", content: [
+      CK.steps({ items: [
+        { title: "Drive to Ashford International and park", meta: "Multi-storey, open 24/7, about £14 a day" },
+        { title: "Ashford to Stratford International", meta: "Southeastern high speed, about 30 min" },
+        { title: "DLR to Stratford", meta: "One stop" },
+        { title: "Jubilee line to North Greenwich", meta: "The O2 is right outside" }
+      ] })
+    ] })),
+
+    wrap("home", CK.card({ icon: "🌙", title: "Getting home", meta: "Show ends about 10:15 to 10:45pm, then 30 to 45 min to get out", content: [
+      CK.steps({ items: [
+        { title: "Jubilee line to Stratford", meta: "Then walk to Stratford International" },
+        { title: "Train to Ashford International", meta: "All platform 3 (estimated)" },
+        { title: "Drive home from Ashford", meta: "The car's waiting in the car park" }
+      ] }),
+      CK.list({ items: [
+        { lead: "🚆", title: "23:12 from Stratford", meta: "Into Ashford 23:42 · Ramsgate train", end: CK.tag({ label: "If out fast" }) },
+        { lead: "🚆", title: "23:48 from Stratford", meta: "Into Ashford 00:18 · Margate train", end: CK.tag({ label: "The plan", tone: "ok" }) },
+        { lead: "🚆", title: "00:20 from Stratford", meta: "Into Ashford 00:50 · Ends at Ashford", end: CK.tag({ label: "Last one", tone: "warn" }) }
+      ] }),
+      CK.callout({ tone: "info", icon: "⏱️", title: "Check the boards on the night", text: "Times from the Southeastern app on 2 December. Platforms are estimates and engineering works can change things." })
+    ] })),
+
+    wrap("plan", CK.card({ icon: "📝", title: "Plan", meta: "All sorted", content: [
+      CK.list({ items: [
+        { lead: "🗓️", title: "January timetable", meta: "Out and checked", end: CK.tag({ label: "Done", tone: "ok" }) },
+        { lead: "➡️", title: "Train there", meta: "Head up early in the day, any train", end: CK.tag({ label: "Done", tone: "ok" }) },
+        { lead: "⬅️", title: "Train times home", meta: "23:12, 23:48 or 00:20 to Ashford", end: CK.tag({ label: "Done", tone: "ok" }) },
+        { lead: "🚗", title: "Station to drive to", meta: "Ashford International", end: CK.tag({ label: "Done", tone: "ok" }) }
+      ] }),
+      CK.buttonBar({ buttons: [
+        { label: "National Rail journey planner", href: "https://www.nationalrail.co.uk/" },
+        { label: "TfL journey planner", href: "https://tfl.gov.uk/plan-a-journey/" }
+      ] })
+    ] }))
+  );
+})();
+</script>

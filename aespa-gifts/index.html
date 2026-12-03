@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>aespa gift ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/theme.css">
+<script src="../kit/theme.js"></script>
+<link rel="stylesheet" href="../kit/kit.css">
+</head><body>
+<!-- Built from the Compass Kit Library and Theme Library only. Owner: Home. Researched 3 Dec 2026. -->
+<div id="bar"></div>
+<main class="ck-page" id="main"></main>
+<script src="../kit/kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  CK.init();
+  var main = document.getElementById("main");
+  function go(id) { var el = document.getElementById(id); if (!el) return; var pin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinned-h")) || 0; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - pin - 8, behavior: "smooth" }); }
+  function wrap(id, n) { n.id = id; return n; }
+  function tag(t) { var tone = { "UK fast": "ok", "Amazon UK": "ok", "From Korea": "warn", "From US": "warn", "After Xmas": "danger" }[t]; return CK.tag({ label: t, tone: tone || null }); }
+  function rows(list) { return CK.list({ items: list.map(function (r) { return { lead: r[0], title: r[1], meta: r[2], href: r[3], end: tag(r[4]) }; }) }); }
+
+  var bar = CK.appBar({
+    title: "aespa gift ideas",
+    menu: [
+      { id: "picks", icon: "star", label: "Best picks", onSelect: function () { go("picks"); } },
+      { id: "stick", icon: "star", label: "Light stick", onSelect: function () { go("stick"); } },
+      { id: "albums", icon: "star", label: "Albums", onSelect: function () { go("albums"); } },
+      { id: "wear", icon: "star", label: "Clothes and bags", onSelect: function () { go("wear"); } },
+      { id: "later", icon: "star", label: "After Christmas", onSelect: function () { go("later"); } },
+      { id: "o2", icon: "home", label: "At The O2", onSelect: function () { go("o2"); } },
+      { id: "fakes", icon: "settings", label: "Spotting fakes", onSelect: function () { go("fakes"); } },
+      { id: "settings", icon: "settings", label: "Settings", onSelect: function () { CK.sheet({ title: "Settings", content: [CK.themePicker()] }); } }
+    ],
+    current: "picks"
+  });
+  document.getElementById("bar").replaceWith(bar);
+
+  main.append(
+    CK.callout({ tone: "warn", icon: "🔎", title: "Prices seen on 3 Dec 2026", text: "From search results, as the shops' pages couldn't be opened directly. Check the price, stock and 'Sold by' line before buying. Official goods only on this page." }),
+
+    wrap("picks", CK.card({ icon: "🎁", title: "Best picks", meta: "Order anything from Korea by about 8 Dec", content: [
+      rows([
+        ["🔦", "aespa Official Fanlight Ver.2 (light stick)", "About £47 + postage and VAT · SM's own shop · the current stick, with 4 photocards", "https://global.shop.smtown.com/products/aespa-official-fanlight-ver-2", "From Korea"],
+        ["💿", "LEMONADE album, ACID Ver.", "£28.99 · HMV or Polydor UK · photobook, poster, photocard, sticker", "https://polydor.co.uk/products/the-2nd-album-lemonade-acid-ver", "UK fast"],
+        ["💿", "LEMONADE album, P.O.S. or MUTANT Ver.", "£15.49 to £18.99 · cheaper stocking filler with a photocard", "https://www.rarewaves.com/products/8800371256486-the-2nd-album-lemonade-pos-ver", "UK fast"],
+        ["🃏", "Random photocard pack", "£6.99 · HMV · small extra", "https://hmv.com/store/artists/aespa", "UK fast"]
+      ])
+    ] })),
+
+    wrap("stick", CK.card({ icon: "🔦", title: "Light stick", meta: "Get Ver.2 for the concert", content: [
+      rows([
+        ["⭐", "Fanlight Ver.2, SM Global Shop", "$59.90 (about £47) + postage and UK VAT · needs 3 AAA batteries (not included)", "https://global.shop.smtown.com/products/aespa-official-fanlight-ver-2", "From Korea"],
+        ["📦", "Fanlight Ver.2 on Amazon UK", "About £71 to £87 · third-party importers · only buy listings naming DREAMUS (the official maker) or SM", "https://www.amazon.co.uk/s?k=aespa+official+fanlight+ver+2", "Amazon UK"]
+      ]),
+      CK.callout({ tone: "info", icon: "📱", title: "Pair it before the night", text: "The official light stick app syncs it with the show. Pairing at the venue is slow, so set it up a day or two before. A stick that won't show in the app is fake." })
+    ] })),
+
+    wrap("albums", CK.card({ icon: "💿", title: "Albums", meta: "Official UK stock, arrives in days", content: [
+      rows([
+        ["💜", "LEMONADE (ACID Ver.)", "£28.99 · 72-page photobook, folded poster, postcard, sticker, photocard", "https://hmv.com/store/music/cd/the-2nd-album-lemonade-(acid-ver-)", "UK fast"],
+        ["💜", "LEMONADE (WDA Ver.)", "£41.99 · biggest set: 96-page photobook, poster, bookmark, photocard", "https://hmv.com/store/music/cd/the-2nd-album-lemonade-(wda-ver-)", "UK fast"],
+        ["💜", "LEMONADE (LEMONADE Ver.)", "£28.99 · HMV", "https://hmv.com/store/music/cd/the-2nd-album-lemonade-(lemonade-ver-)", "UK fast"],
+        ["💜", "LEMONADE (P.O.S. Ver.)", "£18.99 · Polydor UK (also on Amazon UK in CDs and Vinyl)", "https://polydor.co.uk/products/the-2nd-album-lemonade-p-o-s-ver", "UK fast"],
+        ["💛", "Rich Man (BURST Ver.)", "£19.99 · Polydor UK · photobook, poster, photocard · a good second album", "https://polydor.co.uk/products/the-6th-mini-album-rich-man-burst-ver-group-version", "UK fast"]
+      ])
+    ] })),
+
+    wrap("wear", CK.card({ icon: "👕", title: "Clothes and bags", meta: "Official tour merch is adult sizes from S", content: [
+      rows([
+        ["👕", "SYNK : PARALLEL LINE tour tees (2025 tour)", "About £7 to £39 · Amazon UK aespa Store · buy only 'Sold by Amazon' or the aespa Store", "https://www.amazon.co.uk/aespa-Official-Parallel-Collection-Dateback/dp/B0DTPP24CH", "Amazon UK"],
+        ["👜", "SYNK : COMPLæXITY tour clear tote bag", "$55 (about £43) · Amazon US aespa Store · one size, handy at arenas", "https://www.amazon.com/Synk-Compl%C3%A6xity-Merch-Collection-Clear/dp/B0HFKJX2LZ", "From US"],
+        ["🧥", "SYNK : COMPLæXITY tour zip hoodie", "$100 (about £79) · Amazon US aespa Store · adult S and up", "https://www.amazon.com/Compl%C3%A6xity-Collection-Vintage-Zip-up-Hoodie/dp/B0HJBBRHRB", "From US"],
+        ["👕", "SYNK : COMPLæXITY tour long-sleeve tee", "About $45 (about £36) · Amazon US aespa Store · adult S and up", "https://www.amazon.com/Compl%C3%A6xity-Merch-Collection-Longsleeve-T-Shirt/dp/B0HJ6Y9MD6", "From US"],
+        ["🧢", "Tour ball cap set (with photocard)", "$42.49 (about £34) · imusic · one size", "https://imusic.co/exposure/25054/aespa-synk-complaexity-2026-live-tour-merch", "From US"]
+      ]),
+      CK.callout({ tone: "info", icon: "📏", title: "Sizes", text: "No kids' sizes found. Adult S will be big on younger children, so caps and bags are the safer clothing gifts. The O2 stand will likely sell the same tour items." })
+    ] })),
+
+    wrap("later", CK.card({ icon: "📅", title: "Won't arrive before Christmas", meta: "Good as an IOU present", content: [
+      rows([
+        ["📆", "aespa 2027 Season's Greetings", "About £62 · KYYO or KpopKorner (UK) · desk calendar, diary, photobook, photocards · ships late Jan or Feb", "https://www.kpopkorner.com/seasons-greetings", "After Xmas"],
+        ["📆", "Season's Greetings, Weverse Shop", "Official store · ships from 24 Dec plus import VAT", "https://shop.weverse.io/en/shop/USD/artists/133/notices/14558", "After Xmas"]
+      ])
+    ] })),
+
+    wrap("o2", CK.card({ icon: "🏟️", title: "At The O2 (Sat 16 Jan 2027)", meta: "SYNK : COMPLæXITY tour", content: [
+      CK.list({ items: [
+        { lead: "🛍️", title: "Merch stand very likely", meta: "Not announced yet. Tour items are sold 'on Amazon and in-venue'. Expect queues and light sticks selling out." },
+        { lead: "💳", title: "Card only", meta: "The O2 is cashless" },
+        { lead: "🎒", title: "One small bag each", meta: "A4 size at most. Totes bought at the official stand are allowed" },
+        { lead: "🔗", title: "Event page", meta: "theo2.co.uk", href: "https://www.theo2.co.uk/events/detail/aespa-2027" }
+      ] })
+    ] })),
+
+    wrap("fakes", CK.card({ icon: "🚩", title: "Spotting fakes", meta: "aespa light sticks are among the most faked", content: [
+      CK.list({ items: [
+        { lead: "🏷️", title: "Brand says 'Generic' on Amazon", meta: "Or a random brand, or listed in Baby Products or DIY. Skip it" },
+        { lead: "💷", title: "Too cheap", meta: "A light stick under about £35 is fake. Big photocard bundles for a few pounds are fan-made" },
+        { lead: "✨", title: "No hologram sticker", meta: "Real goods have an SM or aespa holographic sticker that shifts in 3D when tilted" },
+        { lead: "📦", title: "No SM or DREAMUS on the box", meta: "Real light sticks come in SM-branded boxes with a manual and photocards" },
+        { lead: "🌐", title: "Copycat websites", meta: "Avoid sites like aespaofficialshop.com or aespamerch.us. Use SM's shop, Weverse, Amazon's aespa Store, HMV or Polydor" },
+        { lead: "🎴", title: "Lanyard gift boxes and 55 or 200 card packs", meta: "Unofficial, even on Amazon UK" }
+      ] })
+    ] }))
+  );
+})();
+</script>
+</body></html>

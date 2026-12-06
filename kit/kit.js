@@ -634,7 +634,7 @@
     var box = h("div", { class: "ck-themepick" });
     /* o.save === false: apply only (an app that keeps the choice in its own database saves it in o.onChange) */
     var opt = o.save === false ? { save: false } : undefined, set = function (x) { T.set(x, opt); };
-    var themes = null, swatches = h("div", { class: "ck-swatches", role: "radiogroup", "aria-label": "Colours" }), shownTheme = null, mode = null, size = null;
+    var themes = null, swatches = h("div", { class: "ck-swatches", role: "radiogroup", "aria-label": "Colours" }), shownTheme = null, mode = null, size = null, head = null;
     function fillSwatches(th) { shownTheme = th.id; swatches.replaceChildren.apply(swatches, th.presets.map(function (p) {
       var b = h("button", { class: "ck-swatch", type: "button", role: "radio", "data-v": p.id, title: p.about }, h("i", { style: "--sw:linear-gradient(135deg," + p.a + "," + p.b + ")" }), h("b", { text: p.name }));
       b.addEventListener("click", function () { set({ preset: p.id }); }); return b; })); }
@@ -648,7 +648,9 @@
       mode = CK.segmented({ label: "Light or dark", value: s.mode, options: [{ value: "auto", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }], onChange: function (v) { set({ mode: v }); } });
       kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Light or dark" }), mode));
       if (!o.compact) { size = CK.segmented({ label: "Text size", value: s.size, options: T.manifest.sizes.map(function (z) { return { value: z.id, label: z.id === "xl" ? "XL" : z.name }; }), onChange: function (v) { set({ size: v }); } });
-        kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), size)); }
+        kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Text size" }), size));
+        if (T.manifest.heads) { head = CK.segmented({ label: "Headings", value: s.head, options: T.manifest.heads.map(function (z) { return { value: z.id, label: z.name }; }), onChange: function (v) { set({ head: v }); } });
+          kids.push(h("div", { class: "ck-field" }, h("span", { class: "ck-label", text: "Headings" }), head)); } }
       box.replaceChildren.apply(box, kids);
     }
     /* a change updates the picker in place (ticks and sliding highlights move; nothing is rebuilt), so nothing flashes or jumps.
@@ -657,7 +659,7 @@
       if (th && th.id !== shownTheme) fillSwatches(th);
       if (themes) [].forEach.call(themes.children, function (b) { b.setAttribute("aria-checked", String(b.dataset.v === s.theme)); });
       [].forEach.call(swatches.children, function (b) { b.setAttribute("aria-checked", String(b.dataset.v === s.preset)); });
-      if (mode && mode.value !== s.mode) mode.setValue(s.mode); if (size && size.value !== s.size) size.setValue(s.size); }
+      if (mode && mode.value !== s.mode) mode.setValue(s.mode); if (size && size.value !== s.size) size.setValue(s.size); if (head && s.head && head.value !== s.head) head.setValue(s.head); }
     build(); sync();
     /* a picker that has been on the page and then removed (a screen repainted) stops listening */
     var seen = false, off = T.onChange(function (s) { if (box.isConnected) seen = true; else if (seen) { off(); return; } sync(); if (o.onChange) o.onChange(s); });

@@ -3,6 +3,7 @@
    All selectors use :where() so later blocks win by order alone. */
 :where(:root){
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: var(--font);
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --text-scale: 1;
   --fs-display: calc(40px * var(--text-scale));
@@ -60,6 +61,9 @@
 }
 :where([data-ck-size="large"]){
   --text-scale: 1.15;
+}
+:where([data-ck-head="hand"]){
+  --font-head: "Handlee", "Plus Jakarta Sans", cursive;
 }
 
 /* ---------- Glass ---------- */

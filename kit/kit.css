@@ -15,6 +15,8 @@ body.ck::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--pa
 .ck-num{font-variant-numeric:tabular-nums}
 
 /* ---------- type ---------- */
+/* headings use the heading font (Standard or Handwritten, Theme Library) */
+.ck-display,.ck-h1,.ck-h2,.ck-h3,.ck-appbar-t,.ck-pop-title,.ck-drawer-h b,.ck-group-h .ck-row-t{font-family:var(--font-head,var(--font))}
 .ck-display{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);font-weight:var(--fw-heavy);letter-spacing:var(--ls-title)}
 .ck-h1{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:var(--fw-heavy);letter-spacing:var(--ls-title)}
 .ck-h2{margin:0;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:var(--fw-title);letter-spacing:var(--ls-title)}

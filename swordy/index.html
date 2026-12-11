@@ -116,6 +116,7 @@ kbd{font:600 12px var(--ui);padding:1px 6px;border-radius:4px;border:1px solid r
 /* Version 18: the Spectacle update */
 #banner .t{background:linear-gradient(180deg,#fff7d6 0%,#ffd36a 42%,#ff7a2a 78%,#c92a10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #3a0a06) drop-shadow(0 0 18px rgba(255,90,20,.75))}
 @keyframes ban{0%{opacity:0;transform:scale(2.1) skewX(-8deg)}9%{opacity:1;transform:scale(.94) skewX(0)}14%{transform:scale(1.04)}19%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-14px) scale(1.04)}}
+.panel.still{animation:none!important}
 .panel{animation:pIn .34s cubic-bezier(.2,1.25,.4,1)}
 @keyframes pIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
 .panel.ttl{background:rgba(14,6,8,.52);border-color:rgba(255,160,90,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -409,7 +410,7 @@ const luckM=()=>(1+.2*save.up.luck)*(1+.25*eqP('coin'))*(1+.1*eqP('trophy'))*(1+
    Enemy health and the size of their hits are multiplied by ramp(n): about half at level 1, today's tuning at level 100,
    then still rising slowly to about 1.25x by level 999. */
 let rampOff=false;
-const RAMP={start:.5,at:100,end:1.25,top:999,p:.6};
+const RAMP={start:.42,at:100,end:1.25,top:999,p:.75};
 const ramp=n=>{if(rampOff)return 1;n=Math.max(1,n);
   if(n<=RAMP.at)return RAMP.start+(1-RAMP.start)*Math.pow((n-1)/(RAMP.at-1),RAMP.p);
   return 1+(RAMP.end-1)*Math.log(n/RAMP.at)/Math.log(RAMP.top/RAMP.at)};
@@ -668,7 +669,7 @@ function goldLevel(n){return {n,boss:true,gold:true,zone:ZONES[save.zone]?save.z
 // tuning knobs, set from bot balance trials
 /* warm-up (game-site version): level 1 is 5 slow imps that fall in one hit, arriving one at a time, with little lava,
    no twist, and you can't be knocked out. Level 2 is still gentle and forgiving; levels 3-4 ease into the normal game. */
-const WARM={1:{n:5,hp:.5,spd:.6,gap:1.5,safe:2,save:true,pools:1},2:{bud:.7,hp:.8,spd:.75,gap:1.1,safe:1.6,save:true},3:{bud:.85,hp:.9,spd:.88,gap:.8,safe:1.3},4:{bud:.92,spd:.94,safe:1.1}};
+const WARM={1:{n:5,hp:.5,spd:.6,gap:1.5,safe:2,save:true,pools:1},2:{bud:.7,hp:.8,spd:.75,gap:1.1,safe:1.6,save:true},3:{bud:.8,hp:.85,spd:.85,gap:.8,safe:1.4},4:{bud:.85,hp:.9,spd:.9,gap:.6,safe:1.25},6:{bud:.92,spd:.95,safe:1.1}};
 const warmOf=n=>mode==='main'&&LV&&!LV.boss&&!LV.gold&&!LV.bonus?(WARM[n]||{}):{};
 const BAL={count:6,levelPay:.9,bossWavePay:.5,bossPay:.5,bonusPay:.3,bonusPieces:160,bossHp:.45,enemyHp:1.15,hit:1.8,reachHp:.3,reachSpd:.5,minionCoins:.15,boom:1.3,gloat:1.1,bossSpd:1.3,fuseD:58,ahead:1.2,bossHit:1,swordF:.15,coopCount:1.6,coopBoss:1.4,alphaHp:1.5,goldHp:1.6,goldPay:5,smith:.1,goldChance:.2,vaultChance:.1};
 
@@ -1151,7 +1152,16 @@ function wipeSave(){
 function resume(){state='play';hideScreen();syncTouch();input.atk=false;if(AC)AC.resume()}
 
 const scr=$('screen');
-function showScreen(h){scr.innerHTML=h;scr.hidden=false;const b=scr.querySelector('.btn.primary');if(b)try{b.focus({preventScroll:true})}catch(e){}}
+function showScreen(h){
+  const head=()=>{const e=scr.querySelector('.panel h1,.panel h2');return e?e.textContent:null};
+  const prev=scr.hidden?null:head(), fa=document.activeElement, fk=fa&&scr.contains(fa)&&fa.dataset?[fa.dataset.act,fa.dataset.id||'']:null, y=scr.scrollTop;
+  scr.innerHTML=h;scr.hidden=false;
+  if(prev&&prev===head()){ // same screen redrawn: keep it still, keep the scroll and the focused button
+    scr.querySelectorAll('.panel').forEach(p=>p.classList.add('still')); scr.scrollTop=y;
+    const f=fk&&[...scr.querySelectorAll('[data-act]')].find(e=>e.dataset.act===fk[0]&&(e.dataset.id||'')===fk[1]);
+    if(f&&!f.disabled){try{f.focus({preventScroll:true})}catch(e){}return}
+  }
+  const b=scr.querySelector('.btn.primary');if(b)try{b.focus({preventScroll:true})}catch(e){}}
 function hideScreen(){scr.hidden=true;scr.innerHTML=''}
 scr.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled)return; initAudio();
@@ -1721,7 +1731,7 @@ function spawnBonusThing(type){
 }
 function spawnBoss(){
   const bn=bossNo(), alpha=!!LV.alpha, gold=!!LV.gold;
-  const hp=Math.round(230*hpMul(N)*BAL.bossHp*(1+BAL.reachHp*(reachOf(refAt(pw(N)).up.reach)/62-1))*(coop?BAL.coopBoss:1)*diffNow().hp*ramp(N)*(alpha?BAL.alphaHp:1)*(gold?BAL.goldHp:1));
+  const hp=Math.round(230*hpMul(N)*BAL.bossHp*(1+BAL.reachHp*(reachOf(refAt(pw(N)).up.reach)/62-1))*(coop?BAL.coopBoss:1)*diffNow().hp*ramp(N)*(alpha?BAL.alphaHp:1)*(gold?BAL.goldHp:1)*(mode==='main'&&N===5&&!gold&&!alpha?.75:1));
   boss={type:'boss',x:WW/2,y:230,r:alpha?60:52,hp,max:hp,vx:0,vy:0,kx:0,ky:0,flash:0,t:0,st:'intro',stT:1.8,spawnT:0,shCd:0,face:Math.PI/2,last:'',tx:0,ty:0,acc:4,bn,alpha,gold};
   enemies.push(boss); $('bossbar').hidden=false; $('bossfill').style.width='100%';
   $('bossname').textContent=lordName(boss)+(bn>1&&!gold?` · Mark ${bn}`:'');
@@ -2087,7 +2097,7 @@ function updWaves(dt){
     else if(LV.boss){phase='bossIntro';gapT=2.2;showBanner('The ground trembles…','',1.8);shake+=6;buzz(200);
       for(const A of actors()){if(A.down){A.down=false;A.rev=0;A.hp=healOfA(A,.4);A.inv=1.5;texts.push({x:A.x,y:A.y-36,s:'Back on your feet!',life:1.3,col:[140,255,170],word:true})}
         if(A.hp<maxHpA(A))pickups.push({k:'heart',x:clamp(A.x+rnd(-40,40),MINX+20,MAXX-20),y:clamp(A.y+60,MINY+20,MAXY-20),vx:0,vy:0,z:0,vz:260,t:0,for:A})}}
-    else if(Math.random()<.05){magnetAll=true;spawnChest(null)}
+    else if((mode!=='main'||N>2)&&Math.random()<.05){magnetAll=true;spawnChest(null)}
     else {phase='done';gapT=2.6;magnetAll=true;showBanner('Level cleared!','',2)}
   }
   if(phase==='gap'){gapT-=dt;if(gapT<=0){phase='wave';startWave(waveIdx+1)}}
@@ -2164,7 +2174,7 @@ function updEnemies(dt){
     else if(e.type==='spit'){
       const s=d>300?1:d<210?-1:0, str=Math.sin(e.seed+e.t*.7)>0?1:-1;
       tx=(ux*s-uy*str*.6)*e.spd; ty=(uy*s+ux*str*.6)*e.spd;
-      e.cd-=dt; if(e.cd<=0&&d<540){if(e.tr&&e.tr.triple)enemyShoot(e,e.face,3);else{fireShot(e.x+ux*12,e.y+uy*12,e.face,Math.min(360,200+N*5));SFX.fire()}e.cd=Math.max(1.1,rnd(2.2,3)-Math.min(N,40)*.03)}
+      e.cd-=dt; if(e.cd<=0&&d<540){if(e.tr&&e.tr.triple)enemyShoot(e,e.face,3);else{fireShot(e.x+ux*12,e.y+uy*12,e.face,Math.min(360,200+N*5)*(mode==='main'&&N<8?.8:1));SFX.fire()}e.cd=Math.max(1.1,rnd(2.2,3)-Math.min(N,40)*.03)+(mode==='main'&&N<8?.9:0)}
     }
     else if(e.type==='bomber'){
       if(e.st==='fuse'){
